@@ -55,7 +55,7 @@ test.describe('Version mobile', () => {
       expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
       if (sim === 'garmin') {
         await G.press(page, 'start');
-        await expect(screen(page, 'garmin')).toContainText('Activités');
+        await expect(screen(page, 'garmin')).toContainText('Course sur piste');
         await screen(page, 'garmin').getByText('Course', { exact: true }).first().tap();
         await expect(screen(page, 'garmin')).toContainText('GPS');
       } else {

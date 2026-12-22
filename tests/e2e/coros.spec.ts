@@ -33,12 +33,12 @@ test.describe('COROS PACE 4 (page du simulateur)', () => {
     await C.press(page, 'back');
     // Action : centre de contrôle
     await C.press(page, 'act');
-    await expect(scr).toContainText('Luminosité');
+    await expect(scr).toContainText(/Mode\s*Quotidien/);
     await C.press(page, 'back');
     // Retour maintenu : boîte à outils
     await C.long(page, 'back');
     await expect(scr).toContainText('Boîte à outils');
-    await expect(scr).toContainText('Chronomètre');
+    await expect(frame(page, 'coros').locator('.tbx .ti[aria-label="Chronomètre"]')).toBeVisible();
     await C.press(page, 'back');
     await expect(scr).toContainText('78%');
     // Boutons d'aide sous la montre
@@ -65,16 +65,24 @@ test.describe('COROS PACE 4 (page du simulateur)', () => {
 
   test('boîte à outils et système : chaque entrée s’ouvre', async ({ page }) => {
     const scr = screen(page, 'coros');
+    const f = frame(page, 'coros');
+    // Boîte à outils PACE 4 : anneau d'icônes ; on tourne la molette jusqu'à voir l'outil, puis on le touche
+    const pick = async (name: string) => {
+      const icon = f.locator(`.tbx .ti[aria-label="${name}"]`);
+      for (let i = 0; i < 20 && !(await icon.count()); i++) await C.press(page, 'down');
+      await icon.click();
+      await page.waitForTimeout(450);
+    };
     await C.long(page, 'back');
     const tools = ['Lampe torche', 'Alarme', 'Boussole', 'Chronomètre', 'Minuteur', 'Batterie', 'Système'];
     for (const tool of tools) {
-      await tap(page, 'coros', new RegExp(`^${tool}$`));
-      expect(await text(scr), tool).not.toContain('Boîte à outils Lampe');
+      await pick(tool);
+      await expect(f.locator('.tbx'), tool).toHaveCount(0);
       for (let i = 0; i < 3 && !(await text(scr)).includes('Boîte à outils'); i++) await C.press(page, 'back');
       if (!(await text(scr)).includes('Boîte à outils')) await C.long(page, 'back');
       await expect(scr, tool).toContainText('Boîte à outils');
     }
-    await tap(page, 'coros', /^Système$/);
+    await pick('Système');
     await expect(scr).toContainText(/Plus de réglages|Affichage|Luminosité/);
   });
 

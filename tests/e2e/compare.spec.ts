@@ -61,7 +61,7 @@ test.describe('Comparateur', () => {
     await expect(page.getByTestId('pane-garmin')).toContainText('Clavier actif');
     await page.keyboard.press('Enter');
     await page.waitForTimeout(400);
-    await expect(gScr).toContainText('Activités');
+    await expect(gScr).toContainText('Course sur piste');
     await expect(cScr).toContainText('78%');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(400);

@@ -74,6 +74,7 @@ watch-experience/
 │   └── styles/global.css         # identité visuelle du site
 ├── tests/e2e/                    # tests de bout en bout Playwright
 ├── scripts/integrate_simulators.py
+├── scripts/garmin_menus_fr265.py  # menus Garmin façon vraie montre
 └── .github/workflows/deploy.yml
 ```
 
@@ -102,7 +103,10 @@ Pour mettre à jour un simulateur depuis une nouvelle version de son fichier HTM
 
 ```bash
 python3 scripts/integrate_simulators.py "<dossier des fichiers d'origine>" "."
+python3 scripts/garmin_menus_fr265.py public/simulators/garmin/index.html
 ```
+
+Le second script redessine les menus Garmin pour qu'ils ressemblent à ceux de la vraie Forerunner 265 (listes avec bande colorée et trait oblique, liste des activités avec date et batterie, aperçus, menu des commandes en anneau, écran avant activité). Les fichiers d'origine du dossier parent gardent l'ancien rendu.
 
 ### Ajouter une montre
 

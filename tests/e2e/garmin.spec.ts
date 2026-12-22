@@ -22,7 +22,7 @@ test.describe('Garmin Forerunner 265 (page du simulateur)', () => {
     await expect(scr).toContainText('78 %');
     // START : liste des activités, BACK : retour au cadran
     await G.press(page, 'start');
-    await expect(scr).toContainText('Activités');
+    await expect(scr).toContainText('Course sur piste');
     await G.press(page, 'back');
     await expect(scr).toContainText('78 %');
     // UP maintenu : menu principal

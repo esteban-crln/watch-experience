@@ -50,7 +50,7 @@ export async function tap(page: Page, sim: Sim, label: string | RegExp) {
 /** Garmin : lance une course et attend le chrono. */
 export async function garminStartRun(page: Page) {
   await G.press(page, 'start');
-  await expect(screen(page, 'garmin')).toContainText('Activités');
+  await expect(screen(page, 'garmin')).toContainText('Course sur piste');
   await G.press(page, 'start');
   await expect(screen(page, 'garmin')).toContainText('GPS prêt', { timeout: 20_000 });
   await G.press(page, 'start');
