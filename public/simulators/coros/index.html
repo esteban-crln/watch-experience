@@ -234,6 +234,8 @@ table.t input{width:78px}
 .big{font-size:64px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
 .mid{font-size:34px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
 .sm{font-size:16px;color:var(--g1)}
+.pd{position:absolute;width:62px;height:44px;margin:-22px 0 0 -31px;display:grid;place-items:center;font-size:27px;font-weight:600;border-radius:22px;color:#d1d1d6}.pd.on{background:#2c2c2e;color:#fff}
+.skd~.atop,.skd~.atop span{color:#111!important}.v.face.nt .f-time{color:#ff453a}
 .kvs{position:absolute;left:52px;right:52px;display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:18px}
 .kvs b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .kvs span{color:#aeaeb2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kvs b{white-space:nowrap}
@@ -362,6 +364,7 @@ touch:'<path d="M9 11V5a2 2 0 014 0v6l4 1a2 2 0 011.5 2.3L17 21H9l-4-5 1.5-1.5L9
 sunb:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
 trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',
+plane:'<path d="M12 3c1 0 1.6 1 1.6 2.4V10l7 4v2l-7-2v4l2 1.6V21l-3.6-1L8.4 21v-1.4l2-1.6v-4l-7 2v-2l7-4V5.4C10.4 4 11 3 12 3z"/>',
 more:'<circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="3"/>',
 head:'<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
 chev:'<path d="M9 5l7 7-7 7"/>',
@@ -380,9 +383,9 @@ const MODES=[
 ['walk','Marche','Walk','run','walk',1,'walk',['dist','hr','nutri'],{steps:1,nav:1}],
 ['hike','Randonnée','Hike','run','hike',1,'hike',['dist','hr','nutri'],{nav:1,d3:1}],
 ['bike','Vélo','Bike','bike','bike',1,'bike',['dist','speed','cad','hr','power','nutri'],{nav:1,iv:1}],
-['gravel','Gravel','Gravel','bike','bike',1,'bike',['dist','speed','cad','hr','power','nutri'],{nav:1}],
+['gravel','Gravel','Gravel','bike','bike',1,'bike',['dist','speed','cad','hr','power','nutri'],{nav:1,iv:1}],
 ['ibike','Vélo en intérieur','Indoor Bike','bike','bike',0,'bike',['cad','hr','power','nutri'],{iv:1}],
-['mtb','VTT','MTB','bike','bike',1,'bike',['dist','speed','hr','power','nutri'],{nav:1}],
+['mtb','VTT','MTB','bike','bike',1,'bike',['dist','speed','hr','power','nutri'],{nav:1,iv:1}],
 ['ows','Eau libre','Open Water','swim','swim',1,'swim',['dist','pace','hr'],{}],
 ['pool','Natation en piscine','Pool Swim','swim','swim',0,'swim',['dist','pace'],{pool:1}],
 ['flat','Eau plate','Flatwater','water','row',1,'row',['dist','speed','hr'],{}],
@@ -397,7 +400,7 @@ const MODES=[
 ['gymc','Cardio en salle','Gym Cardio','gym','heart',0,'gym',['hr'],{}],
 ['hyb','Fitness hybride','Hybrid Fitness','gym','multi',0,'gym',['hr'],{}],
 ['irow','Rameur intérieur','Indoor Rower','gym','row',0,'row',['dist','pace','hr','power'],{}],
-['rope','Corde à sauter','Jump Rope','gym','heart',0,'gym',['hr'],{}],
+['rope','Corde à sauter','Jump Rope','gym','heart',0,'gym',['hr'],{iv:1}],
 ['pil','Pilates (intérieur)','Pilates (Indoor)','gym','yoga',0,'gym',['hr'],{}],
 ['str','Musculation','Strength','gym','gym',0,'gym',['hr'],{}],
 ['yoga','Yoga (intérieur)','Yoga (Indoor)','gym','yoga',0,'gym',['hr'],{}],
@@ -420,11 +423,11 @@ time:['Temps','clock','tm'],tot:['Temps total','clock','tm'],tod:['Heure','clock
 dist:['Distance','dist','pc'],pace:['Allure','pace','pc'],apace:['Allure moy.','pace','pc'],lpace:['Allure tour','pace','pc'],llpace:['Allure dern. tour','pace','pc'],effp:['Allure d\'effort','pace','pc'],
 spd:['Vitesse','pace','pc'],aspd:['Vitesse moy.','pace','pc'],
 hr:['FC','heart','hr'],ahr:['FC moy.','heart','hr'],mhr:['FC max','heart','hr'],lhr:['FC tour','heart','hr'],zone:['Zone FC','heart','hr'],
-cad:['Cadence','cad','cd'],acad:['Cadence moy.','cad','cd'],stride:['Longueur foulée','cad','cd'],
-pwr:['Puissance','bolt','pw'],apwr:['Puissance moy.','bolt','pw'],lpwr:['Puissance tour','bolt','pw'],p3:['Puissance 3 s','bolt','pw'],
-gain:['Dénivelé +','mtn','el'],loss:['Dénivelé −','mtn','el'],alt:['Altitude','mtn','el'],
+cad:['Cadence','cad','cd'],acad:['Cadence moy.','cad','cd'],stride:['Longueur foulée','cad','cd'],gct:['Contact au sol','cad','cd'],vosc:['Hauteur foulée','cad','cd'],vrat:['Ratio de foulée','cad','cd'],
+pwr:['Puissance','bolt','pw'],apwr:['Puissance moy.','bolt','pw'],lpwr:['Puissance tour','bolt','pw'],p3:['Puissance 3 s','bolt','pw'],torq:['Couple tour','bolt','pw'],
+gain:['Dénivelé +','mtn','el'],loss:['Dénivelé −','mtn','el'],alt:['Altitude','mtn','el'],grade:['Pente','mtn','el'],
 laps:['Tours','lap','tm'],ltime:['Temps tour','lap','tm'],ldist:['Distance tour','lap','pc'],
-kcal:['Calories','fire','pw'],tl:['Charge d\'entr.','chart','pw'],ate:['Effet aérobie','chart','pw'],bat:['Batterie','bat','tm'],steps:['Pas','steps','cd']
+kcal:['Calories','fire','pw'],tl:['Charge d\'entr.','chart','pw'],ate:['Effet aérobie','chart','pw'],bat:['Batterie','bat','tm'],steps:['Pas','steps','cd'],len:['Longueurs','lap','pc'],strk:['Mouvements','cad','cd'],swolf:['SWOLF moy.','cad','cd'],jump:['Sauts','cad','cd'],temp:['Température','thermo','el']
 };
 const FCOL={tm:'#f2f2f2',pc:'#40a9ff',hr:'#ff453a',cd:'#bf7bff',pw:'#ff9f0a',el:'#32d7a0'};
 const LAYOUT={
@@ -437,7 +440,7 @@ const LAYOUT={
 };
 function defPages(k){
  if(k==='bike')return[{l:4,f:['time','dist','spd','hr']},{l:3,f:['aspd','cad','pwr']},{l:3,f:['hr','zone','apwr']},{l:2,f:['gain','alt']}];
- if(k==='swim')return[{l:3,f:['time','dist','pace']},{l:2,f:['apace','laps']}];
+ if(k==='swim')return[{l:3,f:['time','dist','pace']},{l:3,f:['apace','strk','swolf']},{l:2,f:['hr','laps']}];
  if(k==='gym')return[{l:3,f:['time','hr','kcal']},{l:2,f:['zone','tod']}];
  if(k==='ski'||k==='xc')return[{l:3,f:['time','spd','hr']},{l:2,f:['loss','alt']}];
  if(k==='walk'||k==='hike')return[{l:4,f:['time','dist','pace','hr']},{l:3,f:['steps','gain','alt']}];
@@ -631,10 +634,10 @@ let dHR=63;
 const curHR=()=>!S.set.ohr?'--':Math.round(inAct()?A.hr:dHR);
 function weekKm(){const d=now();const mon=new Date(d);mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((d.getDay()+6)%7));
  const r={run:[0,0,0,0,0,0,0],bike:0,swim:0};
- S.hist.forEach(h=>{if(h.ts<mon.getTime())return;const k=MODE[h.m]?MODE[h.m].c:'';const i=Math.floor((h.ts-mon.getTime())/864e5);
-  if(k==='run'&&i>=0&&i<7)r.run[i]+=h.dist/1000;else if(k==='bike')r.bike+=h.dist/1000;else if(k==='swim')r.swim+=h.dist/1000});
+ S.hist.forEach(h=>{if(h.ts<mon.getTime())return;const i=Math.floor((h.ts-mon.getTime())/864e5);(SEQ_DEF[h.m]&&h.segs?h.segs.filter(x=>x.m):[{m:h.m,d:h.dist}]).forEach(x=>{const k=MODE[x.m]?MODE[x.m].c:'';
+  if(k==='run'&&i>=0&&i<7)r.run[i]+=x.d/1000;else if(k==='bike')r.bike+=x.d/1000;else if(k==='swim')r.swim+=x.d/1000})});
  if(inAct()&&A.m.c==='run')r.run[(d.getDay()+6)%7]+=A.dist/1000;return r}
-function status(){const a=[];if(S.set.phone)a.push(svg('bt'));if(S.set.mode!=='daily')a.push(svg('moon'));if(S.notifs.some(n=>!n.rd))a.push(svg('bell'));if(S.set.wifi)a.push(svg('wifi'));return a.join('')}
+function status(){const a=[];if(S.set.air)a.push(svg('plane'));if(S.set.phone)a.push(svg('bt'));if(S.set.mode!=='daily')a.push(svg('moon'));if(S.notifs.some(n=>!n.rd))a.push(svg('bell'));if(S.set.wifi)a.push(svg('wifi'));return a.join('')}
 function ring(r,w,f,c,a0=0,a1=359.9){return`<path d="${arcP(150,150,r,a0,a1)}" stroke="#262628" stroke-width="${w}" fill="none" stroke-linecap="round"/>${f>0?`<path d="${arcP(150,150,r,a0,a0+(a1-a0)*clamp(f,0,1))}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`:''}`}
 
 /* ===== Cadrans ===== */
@@ -662,7 +665,7 @@ face3(){const d=now(),tc=S.set.theme;return`<div class="v face"><div class="cen"
 function aodView(){const d=now();if(inAct())return`<div class="v"><div class="cen" style="top:70px;font-size:20px;color:#8e8e93">${hm(d)}</div><div class="cen" style="top:110px;font-size:58px;font-weight:600;color:#aeaeb2">${fT(A.t)}</div><div class="cen" style="top:186px;font-size:30px;color:#8e8e93">${fD(A.dist)} ${uD()} · ${Math.round(A.hr)}</div></div>`;
  return`<div class="v"><div class="cen" style="top:74px;font-size:18px;color:#6e6e73">${dstr(d)}</div><div class="cen" style="top:100px;font-size:92px;font-weight:500;color:#8e8e93;line-height:1">${hm(d)}</div></div>`}
 const FACE={id:'face',
- render:()=>FF[FACES[S.set.face][1]](),
+ render:()=>{const x=FF[FACES[S.set.face][1]]();return S.set.mode==='sleep'?x.replace('class="v face"','class="v face nt"'):x},
  rot(d){const L=S.wid.filter(w=>S.widOn[w]);if(!L.length)return;const v=Widgets(d>0?0:L.length-1);v.an=d>0?'su':'sd';push(v);v.an=''},
  press(){push(ActMenu())},
  back(){toast(hm(now()),900)},
@@ -697,7 +700,7 @@ week(){const w=weekKm(),r=w.run.reduce((a,b)=>a+b,0);return W('Distance hebdomad
 sun(){const s=sunT(),d=now(),h=d.getHours()+d.getMinutes()/60;let nx,lab;if(h<s.rise){nx=s.rise-h;lab='Lever du soleil dans'}else if(h<s.set){nx=s.set-h;lab='Coucher du soleil dans'}else{nx=24-h+s.rise;lab='Lever du soleil dans'}
  return W('Mouvement du soleil',`<svg class="fs" viewBox="0 0 300 300"><path d="M50 196 Q150 76 250 196" stroke="#3a3a3c" stroke-width="3" fill="none" stroke-dasharray="5 6"/><line x1="40" y1="196" x2="260" y2="196" stroke="#3a3a3c" stroke-width="2"/></svg><div class="cen" style="top:92px"><div class="sm">${lab}</div><div class="mid" style="color:#ffd60a">${Math.floor(nx)} h ${pad(Math.floor(nx%1*60))}</div></div><div class="kvs" style="top:206px;left:70px;right:70px;font-size:17px"><span>Lever</span><b>${s.f(s.rise)}</b><span>Coucher</span><b>${s.f(s.set)}</b></div>`)},
 dhr(){const a=seeded(36,66,9,7);a.push(dHR);return W('Fréquence cardiaque',`<div class="cen" style="top:62px"><div class="big" style="color:#ff453a">${curHR()}</div><div class="sm">bpm · 6 dernières heures</div></div><div class="cen" style="top:150px">${spark(a,190,54,'#ff453a',1)}</div><div class="cen sm" style="top:216px">Max ${Math.round(Math.max(...a))} · Min ${Math.round(Math.min(...a))} · Moy. ${Math.round(a.reduce((x,y)=>x+y)/a.length)}</div>`)},
-baro(){const a=seeded(36,1016,1.4,3);return W('Baromètre',`<div class="cen" style="top:64px"><div class="big">${Math.round(a[a.length-1])}</div><div class="sm">hPa</div></div><div class="cen" style="top:150px">${spark(a,190,54,'#40a9ff',1)}</div><div class="cen sm" style="top:216px">Max ${Math.round(Math.max(...a))} · Min ${Math.round(Math.min(...a))}</div>`)},
+baro(){const n=S.set.pR||6,a=seeded(n*6,1016,1.4,3);return W('Baromètre',`<div class="cen" style="top:64px"><div class="big">${prV(a[a.length-1])}</div><div class="sm">${prU()} · ${n} dernières heures</div></div><div class="cen" style="top:150px">${spark(a,190,54,'#40a9ff',1)}</div><div class="cen sm" style="top:216px">Max ${prV(Math.max(...a))} · Min ${prV(Math.min(...a))} · Moy. ${prV(a.reduce((x,y)=>x+y)/a.length)}</div>`)},
 sleep(){const s=S.met.sleep,t=s.deep+s.light+s.rem+s.awake,seg=[[s.deep,'#5e5ce6'],[s.light,'#40a9ff'],[s.rem,'#bf7bff'],[s.awake,'#ff9f0a']];
  return W('Sommeil',`<div class="cen" style="top:66px"><div class="mid" style="font-size:46px">${fDur(s.d)}</div><div class="sm" style="margin-top:4px">Qualité du sommeil <b style="color:#fff">${s.q}</b></div></div><div style="position:absolute;left:60px;right:60px;top:160px;display:flex;height:14px;border-radius:7px;overflow:hidden">${seg.map(([v,c])=>`<i style="width:${v/t*100}%;background:${c}"></i>`).join('')}</div><div class="kvs" style="top:186px;left:66px;right:66px;font-size:15px"><span>Profond</span><b>${fDur(s.deep)}</b><span>Léger</span><b>${fDur(s.light)}</b><span>Paradoxal</span><b>${fDur(s.rem)}</b></div>`)},
 hrv(){const m=S.met,[lo,hi]=m.hrvB,st=m.hrv<lo?['Bas','#ff9f0a']:m.hrv>hi?['Élevé','#40a9ff']:['Normal','#30d158'];const sc=x=>clamp((x-40)/50,0,1)*100;
@@ -728,10 +731,17 @@ tstat(){return Pages([()=>WR.tstat(),pg('Condition de base',`<div class="cen" st
 recov(){const r=Math.round(S.met.rec);return Pages([()=>WR.recov(),pg('Conseil',`<div class="cen" style="top:92px;padding:0 48px;font-size:20px;line-height:1.3">${r<20?'Repos recommandé.':r<70?'Privilégiez une séance facile.':r<90?'Prêt pour un entraînement facile à modéré.':'Prêt pour un entraînement intense.'}</div>`)])},
 sun(){const s=sunT();return Pages([pg('Soleil',`<div class="kvs" style="top:74px;left:62px;right:62px;font-size:18px;gap:7px"><span>Aube</span><b>${s.f(s.dawn)}</b><span>Lever</span><b>${s.f(s.rise)}</b><span>Midi solaire</span><b>${s.f(s.noon)}</b><span>Coucher</span><b>${s.f(s.set)}</b><span>Crépuscule</span><b>${s.f(s.dusk)}</b></div><div class="cen sm" style="top:226px">Position simulée : Paris</div>`)])},
 dhr(){const a=seeded(48,64,10,13);return Pages([pg('24 dernières heures',`<div class="cen" style="top:100px">${spark(a,210,80,'#ff453a',1)}</div><div class="cen sm" style="top:196px">FC au repos <b style="color:#fff">${S.met.rhr} bpm</b></div>`)])},
-baro(){return Pages([pg('Historique 72 h',`<div class="cen" style="top:100px">${spark(seeded(72,1015,1.6,17),210,80,'#40a9ff',1)}</div>`),pg('Alerte tempête',`<div class="cen" style="top:100px;padding:0 50px;font-size:18px">${S.set.storm?'Activée : alerte si la pression chute de 4 hPa ou plus en 3 h.':'Désactivée. Système › Capteurs › Baromètre.'}</div>`)])},
+elev(){return Pages([pg('24 dernières heures',`<div class="cen" style="top:100px">${spark(seeded(48,112,6,19),210,80,'#32d7a0',1)}</div><div class="cen sm" style="top:200px">Mise à jour toutes les 10 min</div>`)])},
+temp(){return Pages([pg('24 dernières heures',`<div class="cen" style="top:100px">${spark(seeded(48,23,2.4,23),210,80,'#ff9f0a',1)}</div><div class="cen sm" style="top:200px">Max ${fC(26)} · Min ${fC(19)}</div>`)])},
+stress(){return Pages(S.set.stress?[pg('Aujourd\'hui',`<div class="cen" style="top:92px">${spark(seeded(48,32,16,29).map(x=>clamp(x,5,95)),210,80,'#5ac8fa',1)}</div><div class="kvs" style="top:188px;left:66px;right:66px;font-size:17px"><span>Repos</span><b>61 %</b><span>Faible</span><b>27 %</b><span>Moyen à élevé</span><b>12 %</b></div>`)]:[])},
+week(){const w=weekKm(),d='LMMJVSD',mx=Math.max(...w.run,1),t=(now().getDay()+6)%7;return Pages([pg('Course par jour',`<div class="cen bars" style="top:92px;height:110px;gap:10px">${w.run.map((x,i)=>`<i style="width:18px;height:${4+100*x/mx}px;background:${i===t?S.set.theme:'#48484a'}"></i>`).join('')}</div><div class="cen" style="top:210px;font-size:14px;color:#8e8e93;display:flex;justify-content:center;gap:16px">${d.split('').map(c=>`<span style="width:12px">${c}</span>`).join('')}</div>`)])},
+cycle(){return Pages([pg('Prévisions',`<div class="kvs" style="top:92px;left:56px;right:56px;font-size:18px;gap:9px"><span>Ovulation</span><b>dans 5 j</b><span>Prochaines règles</span><b>dans 19 j</b><span>Durée du cycle</span><b>28 j</b></div><div class="cen sm" style="top:210px;padding:0 60px">Données d'exemple</div>`)])},
+baro(){return Pages([24,48,72].map((n,i)=>pg(`Historique ${n} h`,`<div class="cen" style="top:100px">${spark(seeded(n,1015,1.6,17+i),210,80,'#40a9ff',1)}</div><div class="cen sm" style="top:204px">Appuyez pour les réglages</div>`)).concat([pg('Alerte tempête',`<div class="cen" style="top:100px;padding:0 50px;font-size:18px">${S.set.storm?'Activée : alerte si la pression chute de 4 hPa ou plus en 3 h.':'Désactivée. Appuyez pour les réglages.'}</div>`)]))},
 sleep(){return Pages([()=>WR.sleep(),pg('Éveil',`<div class="cen" style="top:100px"><div class="big" style="color:#ff9f0a">${S.met.sleep.awake}</div><div class="sm">min éveillé</div></div>`)])},
 hrv(){const a=[62,66,71,64,69,65,S.met.hrv];return Pages([()=>WR.hrv(),pg('7 dernières nuits',`<div class="cen" style="top:100px">${spark(a,200,80,'#30d158',1)}</div>`)])},
-wx(){return Pages([pg('Prévisions',`<div class="kvs" style="top:76px;left:62px;right:62px;font-size:18px;gap:7px"><span>Ressenti</span><b>${fC(5)}</b><span>Pluie</span><b>30 %</b><span>Humidité</span><b>81 %</b><span>Indice UV</span><b>1</b><span>Demain</span><b>${fC(2)} / ${fC(8)}</b></div><div class="cen sm" style="top:228px">Données d'exemple</div>`)])},
+wx(){return Pages([pg('Prévisions',`<div class="kvs" style="top:76px;left:62px;right:62px;font-size:18px;gap:7px"><span>Ressenti</span><b>${fC(5)}</b><span>Pluie</span><b>30 %</b><span>Humidité</span><b>81 %</b><span>Indice UV</span><b>1</b><span>Qualité de l'air</span><b>32 · bonne</b></div><div class="cen sm" style="top:228px">Données d'exemple</div>`),
+ pg('6 prochaines heures',`<div class="kvs" style="top:66px;left:66px;right:66px;font-size:18px;gap:5px">${[7,7,6,6,5,4].map((t,i)=>`<span>${pad((now().getHours()+i+1)%24)} h</span><b>${fC(t)} · ${[10,20,30,30,20,10][i]} %</b>`).join('')}</div>`),
+ ...[0,7].map(o=>pg(`Jours ${o+1} à ${o+7}`,`<div class="kvs" style="top:56px;left:66px;right:66px;font-size:17px;gap:3px">${[2,3,1,0,4,5,3].map((t,i)=>{const d=now();d.setDate(d.getDate()+o+i+1);return`<span>${JOURS[d.getDay()]} ${d.getDate()}</span><b>${fC(t+o/7)} / ${fC(t+6+o/7)}</b>`}).join('')}</div>`))])},
 notif(){return List('Notifications',()=>S.notifs.length?S.notifs.map(n=>({t:n.t,v:n.a,go:()=>{n.rd=1;save();push(Info(n.a,`<div class="cen" style="top:70px;padding:0 46px"><div style="font-size:22px;font-weight:600">${esc(n.t)}</div><div style="font-size:18px;color:#d1d1d6;margin-top:8px;white-space:normal">${esc(n.b)}</div><div class="sm" style="margin-top:10px">${hm(new Date(n.ts))}</div></div>`))}})).concat([{t:'Tout effacer',ic:'trash',c:'#ff453a',go:()=>{S.notifs=[];save();pop()}}]):[{t:'Aucune notification'}])},
 prev(){return History()}
 };
@@ -750,7 +760,7 @@ week:()=>{const w=weekKm(),r=w.run.reduce((a,b)=>a+b,0);return[`<div class="wg" 
 sun:()=>{const s=sunT(),d=now(),hh=d.getHours()+d.getMinutes()/60;let nx,lab;if(hh<s.rise){nx=s.rise-hh;lab='avant le lever'}else if(hh<s.set){nx=s.set-hh;lab='avant le coucher'}else{nx=24-hh+s.rise;lab='avant le lever'}
  const f=clamp((hh-s.rise)/(s.set-s.rise),0,1);return[`${wb(`${Math.floor(nx)}:${pad(Math.floor(nx%1*60))}`,'',lab)}<div style="position:relative;height:7px;border-radius:4px;margin:5px 0 2px;background:linear-gradient(90deg,#ff453a,#ff9f0a 40%,#ffd60a)"><i style="position:absolute;left:${(f*100).toFixed(0)}%;top:-4px;width:3px;height:15px;background:#fff;border-radius:2px"></i></div><div style="display:flex;justify-content:space-between;font-size:13px;color:#aeaeb2"><span>${s.f(s.rise)}</span><span>${s.f(s.set)}</span></div>`,108]},
 dhr:()=>[wb(curHR(),'bpm',`repos ${S.met.rhr}`),78],
-baro:()=>[wb(Math.round(seeded(36,1016,1.4,3)[35]),'hPa'),78],
+baro:()=>{const a=seeded((S.set.pR||6)*6,1016,1.4,3);return[wb(prV(a[a.length-1]),prU()),78]},
 sleep:()=>{const s=S.met.sleep;return[wb(fDur(s.d),'',`Qualité ${s.q}`),78]},
 hrv:()=>{const m=S.met,[lo,hi]=m.hrvB,st=m.hrv<lo?['Bas','#ff9f0a']:m.hrv>hi?['Élevé','#40a9ff']:['Normal','#30d158'];return[wb(m.hrv,'ms',`<span style="color:${st[1]}">${st[0]}</span>`),78]},
 stress:()=>{if(!S.set.stress)return[`<div class="wb"><small style="font-size:15px">Désactivé</small></div>`,64];const a=seeded(30,30,14,5);const v=Math.round(clamp(a[a.length-1],5,95));return[wb(v,'',v<26?'Repos':v<51?'Faible':v<76?'Moyen':'Élevé'),78]},
@@ -774,7 +784,7 @@ function Widgets(i0){const v={i:i0,an:''};const L=()=>S.wid.filter(w=>S.widOn[w]
  v.patch=sc=>{const w=sc.querySelector('.wl');if(w){w.className='wl rows '+(v.an||'');w.innerHTML=cards();v.an=''}else sc.innerHTML=v.render()};
  v.rot=d=>{const l=L(),j=v.i+d;if(j<0||j>=l.length){pop();return}v.an=d>0?'su':'sd';v.i=j;draw()};
  v.tap=i=>{v.i=i;v.press()};
- v.press=()=>{const k=L()[v.i];const d=WD[k]?WD[k]().fns:[];const rest=d.length&&String(d[0]).includes('WR.')?d.slice(1):d;push(Pages([()=>WR[k]()].concat(rest)))};
+ v.press=()=>{const k=L()[v.i];const D=WD[k]?WD[k]():null;if(D&&!D.fns){push(D);return}const d=D?D.fns:[];const rest=d.length&&String(d[0]).includes('WR.')?d.slice(1):d;push(Pages([()=>WR[k]()].concat(rest),k==='baro'?{press:()=>push(BaroSet())}:{}))};
  return v}
 function History(){return List('Historique',()=>S.hist.length?S.hist.map(h=>{const m=MODE[h.m];return{t:h.dist?`${fD(h.dist)} ${uD()}`:fT(h.t),v:`${h.n} · ${dstr(new Date(h.ts))}`,ic:m.ic,c:CC_[m.c],go:()=>push(Summary(h,true))}}):[{t:'Aucune activité'}])}
 
@@ -785,7 +795,7 @@ function CCv(){const v={sel:0};
   {ic:S.set.mode==='daily'?'walk':'moon',c:S.set.mode==='daily'?'#30d158':'#bf5af2',l:'Mode',val:MD[S.set.mode],go:()=>{S.set.mode={daily:'dnd',dnd:'sleep',sleep:'daily'}[S.set.mode];toast(MD[S.set.mode],1200,'moon')}},
   {ic:'sunb',c:'#ffcc66',n:{std:1,high:2,max:3}[S.set.bri],l:'Luminosité',val:BR[S.set.bri],go:()=>{S.set.bri={std:'high',high:'max',max:'std'}[S.set.bri]}},
   {ic:'touch',c:'#40a9ff',l:'Écran tactile',val:S.set.touch==='always'?'Toujours':'Navigation',go:()=>{S.set.touch=S.set.touch==='always'?'nav':'always'}},
-  {ic:'head',c:'#f2f2f7',l:'Accessoires',val:S.acc.length?S.acc.length+' connecté(s)':'Ajouter',go:()=>push(Accs())},
+  {ic:'head',c:'#f2f2f7',l:'Accessoires',val:S.set.air?'Mode avion':S.acc.length?S.acc.length+' connecté(s)':'Ajouter',go:()=>push(noAir(Accs)())},
   {ic:'torch',c:'#ffc531',l:'Lampe torche',val:'',go:()=>push(Torch())},
   {ic:'sat',c:'#30d1a0',l:'Satellites',val:S.set.sat==='high'?'Tous les systèmes':'Double fréquence',go:()=>{S.set.sat=S.set.sat==='high'?'max':'high';toast(S.set.sat==='high'?'Tous les systèmes':'Double fréquence',1300)}}];
  const A0=-30,ST=60;
@@ -800,15 +810,15 @@ function CCv(){const v={sel:0};
 
 /* ===== Boîte à outils ===== */
 function Toolbox(){const a=inAct();return Ring('Boîte à outils',()=>{const L=[];
- if(a)L.push(LINK('Paramètres d\'activité',()=>ActSet(A.m,true),'slid','#ff6a3d'));
- L.push(LINK('Lampe torche',Torch,'torch','#ffd60a'),LINK('Navigation',()=>NavTool(),'nav','#30d158'));
+ if(a&&!A.trans)L.push(LINK('Paramètres d\'activité',()=>ActSet(A.m,true),'slid','#ff6a3d'));
+ L.push(LINK('Lampe torche',Torch,'torch','#ffd60a'),...(a&&A.trans?[]:[LINK('Navigation',()=>NavTool(),'nav','#30d158')]));
  if(!a)L.push(LINK('Alarme',Alarms,'alarm','#ff9f0a'));
  L.push(LINK('Boussole',Compass,'compass','#5ac8fa'));
  if(!a)L.push(LINK('Oxymètre',Oxi,'drop','#ff375f'));
  L.push(LINK('Chronomètre',Stopwatch,'sw','#64d2ff'),LINK('Minuteur',Timers,'timer','#64d2ff'));
- if(!a)L.push(LINK('Cadrans',FacesL,'face','#bf5af2'),LINK('Diffusion de la FC',HRB,'bcast','#ff453a'));
+ if(!a)L.push(LINK('Cadrans',FacesL,'face','#bf5af2'),LINK('Diffusion de la FC',noAir(HRB),'bcast','#ff453a'));
  L.push(LINK('Batterie',Battery,'bat','#30d158'));
- if(!a)L.push(LINK('Contrôle de caméra',Camera,'cam','#8e8e93'),LINK('Trouver mon téléphone',FindPh,'phone','#40a9ff'),LINK('Contrôle de bien-être',Well,'pulse','#30d158'),LINK('Musique',Music,'music','#ff375f'));
+ if(!a)L.push(LINK('Contrôle de caméra',noAir(Camera),'cam','#8e8e93'),LINK('Trouver mon téléphone',noAir(FindPh),'phone','#40a9ff'),LINK('Contrôle de bien-être',Well,'pulse','#30d158'),LINK('Musique',noAir(Music),'music','#ff375f'));
  L.push(LINK('Contrôle multimédia',()=>Media(),'play','#ff375f'));
  if(!a)L.push(LINK('Sieste minutée',Nap,'moon','#5e5ce6'));
  L.push(LINK('Système',System,'gear','#8e8e93'));return L})}
@@ -836,11 +846,13 @@ function Torch(){const v={on:false,lv:100};
 const ROUTES=[['Boucle du parc',8200,46,11],['Bords de Loire',12400,32,23],['Côte des vignes',15000,312,37]].map(([n,d,g,seed])=>{const pts=[];let s=seed;const r=()=>{s=(s*9301+49297)%233280;return s/233280};const R=d/(2*Math.PI);for(let i=0;i<=64;i++){const a=i/64*2*Math.PI;const k=1+.25*Math.sin(a*3+seed)+.12*(r()-.5);pts.push([Math.cos(a)*R*k-R,Math.sin(a)*R*k*.7])}return{n,d,g,pts,prof:seeded(40,100+g/3,g/12,seed)}});
 function RouteOpt(i,inPre,m){const s=m?MS(m.id):null,R=ROUTES[i];return List(R.n,()=>{const L=[];
  if(inPre)L.push({t:'Démarrer le parcours',st:true,c:'#30d158',go:()=>{s.nav.route=i;save();pop();pop();toast('Itinéraire chargé',1200,'route')}});
+ else L.push({t:inAct()?'Suivre l\'itinéraire':'Démarrer le parcours',st:true,c:'#30d158',go:()=>{if(inAct()){followRoute(i);return}s.nav.route=i;save();push(Pre(m))}});
  L.push({t:'Détails d\'élévation',v:`${fD(R.d)} ${uD()} · D+ ${fE(R.g)} ${uE()}`,go:()=>push(Info('Élévation',`<div class="cen" style="top:92px">${spark(R.prof,210,80,'#32d7a0',1)}</div><div class="cen sm" style="top:190px">D+ ${fE(R.g)} ${uE()} · D− ${fE(R.g)} ${uE()} · max ${fE(Math.max(...R.prof))} ${uE()}</div>`))});
- if(s){L.push(CH('Direction',[[false,'Normale'],[true,'Inverse']],()=>s.nav.rev,x=>s.nav.rev=x),TG('Alerte de déviation',()=>s.nav.dev,x=>s.nav.dev=x));if(m.id==='run'||m.id==='trail')L.push(TG('Virage par virage',()=>s.nav.tbt,x=>s.nav.tbt=x))}
+ if(s){L.push(CH('Direction',[[false,'Normale'],[true,'Inverse']],()=>s.nav.rev,x=>s.nav.rev=x),TG('Alerte de déviation',()=>s.nav.dev,x=>s.nav.dev=x),TG('Alertes de côte',()=>s.nav.hill!==false,x=>s.nav.hill=x));if(m.id==='run'||m.id==='trail')L.push(TG('Virage par virage',()=>s.nav.tbt,x=>s.nav.tbt=x))}
  if(inPre&&s.nav.route===i)L.push({t:'Retirer l\'itinéraire',go:()=>{s.nav.route=-1;save();pop();toast('Itinéraire retiré')}});
  return L})}
-function NavTool(){return List('Navigation',()=>{const L=[];if(inAct()&&A.m.gps)L.push({t:'Retour au départ',ic:'route',c:'#30d158',go:()=>{A.bts=true;home();push(ActView());A.hp=hPages().indexOf('map');draw(true);toast('Retour au départ',1400,'route')}});
+function NavTool(){return List('Navigation',()=>{const L=[];if(inAct()&&A.m.gps)L.push({t:'Retour au départ',ic:'route',c:'#30d158',go:backStart});
+ if(inAct()&&A.route)L.push({t:'Arrêter la navigation',ic:'route',c:'#ff453a',go:()=>{A.route=null;A.s.nav.route=-1;A.alt0=A.alt-9*Math.sin(A.dist/700)-4*Math.sin(A.dist/230+1);save();home();push(ActView());toast('Navigation arrêtée',1300,'route')}});
  ROUTES.forEach((R,i)=>L.push({t:R.n,v:`${fD(R.d)} ${uD()}`,ic:'route',c:'#30d158',go:()=>push(RouteOpt(i,false,inAct()?A.m:MODE.run))}));
  L.push(LINK('Carte orientée',()=>List('Carte orientée',()=>[['head','Cap en haut'],['north','Nord en haut']].map(o=>({t:o[1],ck:(S.set.mapDir||'head')===o[0],go:()=>{S.set.mapDir=o[0];save();pop()}}))),null,null,(S.set.mapDir||'head')==='head'?'Cap en haut':'Nord en haut'));return L})}
 
@@ -913,9 +925,10 @@ function NapRun(){const v={};v.render=()=>NAP?`<div class="v"><div class="ttl">S
 /* ===== Système ===== */
 function System(){return List('Système',()=>[
  LINK('Interface d\'activité',()=>List('Interface d\'activité',()=>[TG('Défilement auto',()=>S.set.ascroll,x=>S.set.ascroll=x),TG('Alertes messages et appels',()=>S.set.msgA,x=>S.set.msgA=x),CH('Libellés des données',[['icons','Icônes','Texte 5 s puis icônes'],['text','Texte','Toujours affichés']],()=>S.set.labels,x=>S.set.labels=x),CH('Appui sur la molette',[['instant','Pause instantanée'],['opts','Options de pause']],()=>S.set.dial,x=>S.set.dial=x)]),'run','#ff6a3d'),
- LINK('Capteurs',()=>List('Capteurs',()=>[TG('FC optique',()=>S.set.ohr,x=>S.set.ohr=x),LINK('Baromètre',()=>List('Baromètre',()=>[TG('Alerte tempête',()=>S.set.storm,x=>S.set.storm=x)])),LINK('Étalonnage',()=>List('Étalonnage',()=>[NM('Altitude',{get:()=>S.calAlt||112,set:x=>S.calAlt=x,min:-400,max:8800,fast:10,unit:'m'}),{t:'Boussole',go:()=>push(Calib())},NM('Température',{get:()=>S.calT||0,set:x=>S.calT=x,min:-5,max:5,unit:'°C',fmt:x=>(x>0?'+':'')+x})]))]),'pulse','#ff453a'),
- LINK('Accessoires',Accs,'bt','#40a9ff'),
- LINK('Wi-Fi',()=>List('Wi-Fi',()=>[TG('Wi-Fi',()=>S.set.wifi,x=>S.set.wifi=x),{t:'Réseaux',v:S.set.wifi?'Maison (exemple)':'—',go:()=>push(Info('Réseaux',`<div class="cen sm" style="top:100px;padding:0 50px;font-size:18px">Ajoutez des réseaux depuis l'app COROS. Le Wi-Fi sert à envoyer les activités et à télécharger le micrologiciel.</div>`))},{t:'Mise à jour',v:'À jour · '+FW,go:()=>{toast('Votre montre est à jour',1400,'check')}}]),'wifi','#5ac8fa'),
+ LINK('Capteurs',()=>List('Capteurs',()=>[TG('FC optique',()=>S.set.ohr,x=>S.set.ohr=x),LINK('Baromètre',BaroSet),LINK('Étalonnage',()=>List('Étalonnage',()=>[NM('Altitude',{get:()=>S.calAlt||112,set:x=>S.calAlt=x,min:-400,max:8800,fast:10,unit:'m'}),{t:'Boussole',go:()=>push(Calib())},NM('Température',{get:()=>S.calT||0,set:x=>S.calT=x,min:-5,max:5,unit:'°C',fmt:x=>(x>0?'+':'')+x})]))]),'pulse','#ff453a'),
+ LINK('Accessoires',noAir(Accs),'bt','#40a9ff'),
+ LINK('Wi-Fi',noAir(()=>List('Wi-Fi',()=>[TG('Wi-Fi',()=>S.set.wifi,x=>S.set.wifi=x),{t:'Réseaux',v:S.set.wifi?'Maison (exemple)':'—',go:()=>push(Info('Réseaux',`<div class="cen sm" style="top:100px;padding:0 50px;font-size:18px">Ajoutez des réseaux depuis l'app COROS. Le Wi-Fi sert à envoyer les activités et à télécharger le micrologiciel.</div>`))},{t:'Mise à jour',v:'À jour · '+FW,go:()=>{toast('Votre montre est à jour',1400,'check')}}])),'wifi','#5ac8fa'),
+ TG('Mode avion',()=>!!S.set.air,setAir,'plane','#ff9f0a'),
  LINK('Plus de réglages',More,'gear','#8e8e93')])}
 function Calib(){const v={p:0};v.enter=()=>{v.iv=setInterval(()=>{v.p+=.1;if(v.p>=1){clearInterval(v.iv);fb('alert')}if(cur()===v)draw(true)},400)};v.leave=()=>clearInterval(v.iv);
  v.render=()=>`<div class="v"><div class="ttl">Boussole</div><svg class="fs" viewBox="0 0 300 300">${ring(120,8,v.p,'#5ac8fa')}<path d="M110 150c0-22 80-22 80 0s-80 22-80 0z" stroke="#5ac8fa" stroke-width="3" fill="none" transform="rotate(${v.p*360} 150 150)"/></svg><div class="cen" style="top:196px;font-size:18px">${v.p>=1?'Étalonnage terminé':'Décrivez un 8 avec le poignet'}</div></div>`;v.press=()=>pop();return v}
@@ -936,6 +949,8 @@ function More(){return List('Plus de réglages',()=>[
  CH('Systèmes satellites',[['high','Élevé','Tous les systèmes'],['max','Max','Double fréquence']],()=>S.set.sat,x=>S.set.sat=x),
  TG('Alerte d\'altitude',()=>S.set.altA,x=>S.set.altA=x),
  TG('Stress quotidien',()=>S.set.stress,x=>S.set.stress=x),
+ TG('Alerte de mouvement',()=>S.set.move!==false,x=>S.set.move=x),
+ LINK('Code d\'accès',PassV,null,null,S.set.pin?ON:OFF),
  LINK('Réinitialisation',()=>List('Réinitialisation',()=>[{t:'Tout réinitialiser',ic:'trash',c:'#ff453a',go:()=>push(Confirm('Tout réinitialiser','Les données et réglages de la montre seront effacés.','Réinitialiser',()=>factory()))}])),
  {t:'À propos',v:'Micrologiciel '+FW,go:()=>push(Info('À propos',`<div class="kvs" style="top:84px;left:56px;right:56px;font-size:17px;gap:7px"><span>Modèle</span><b>PACE 4</b><span>Micrologiciel</span><b>${FW}</b><span>Écran</span><b>1,2″ AMOLED</b><span>Résolution</span><b>390 × 390</b></div><div class="cen sm" style="top:216px">Simulation logicielle</div>`))}])}
 
@@ -947,17 +962,23 @@ function ActMenu(){return List('',()=>{const L=[];
  L.push(LINK('Système',System,'gear','#f2f2f7'),LINK('Plus',MoreModes,'more','#f2f2f7'));return L},{glyph:1,loop:1})}
 function MoreModes(){return List('Plus',()=>[LINK('Entraînements',Workouts,'chart','#5e5ce6'),LINK('Plans d\'entraînement',Plans,'clock','#5e5ce6'),LINK('Tests de forme',Tests,'pulse','#5e5ce6')]
  .concat(MODES.filter(m=>!S.vis.includes(m.id)).map(m=>({t:m.n,ic:m.ic,c:CC_[m.c],go:()=>push(Pre(m))}))),{glyph:1})}
-const WKS=[{n:'Fractionné 6 × 800 m',iv:{rep:6,run:{t:'dist',v:800},rest:{t:'time',v:90},wu:true,cd:true}},{n:'Seuil 3 × 10 min',iv:{rep:3,run:{t:'time',v:600},rest:{t:'time',v:120},wu:true,cd:true}},{n:'Footing 45 min',iv:{rep:1,run:{t:'time',v:2700},rest:{t:'time',v:0},wu:false,cd:false}}];
+const WKS=[{n:'Fractionné 6 × 800 m',iv:{rep:6,run:{t:'dist',v:800},rest:{t:'time',v:90},wu:true,cd:true}},{n:'Seuil 3 × 10 min',iv:{rep:3,run:{t:'time',v:600},rest:{t:'time',v:120},wu:true,cd:true}},{n:'Footing 45 min',iv:{rep:1,run:{t:'time',v:2700},rest:{t:'time',v:0},wu:false,cd:false}},{n:'Vélo 4 × 5 min',m:'bike',iv:{rep:4,nm:'Effort',run:{t:'time',v:300},rest:{t:'time',v:120},wu:true,cd:true}}];
 const ivDesc=c=>`${c.rep?c.rep+' × ':''}${c.run.t==='time'?fT(c.run.v):c.run.t==='dist'?fD(c.run.v)+' '+uD():'libre'}${c.rest.v?' / repos '+(c.rest.t==='time'?fT(c.rest.v):fD(c.rest.v)+' '+uD()):''}`;
-function Workouts(){return List('Entraînements',()=>WKS.map(w=>({t:w.n,v:ivDesc(w.iv),ic:'run',c:CC_.run,go:()=>push(Pre(MODE.run,{iv:w.iv,label:w.n}))})))}
+function Workouts(){return List('Entraînements',()=>WKS.map(w=>({t:w.n,v:ivDesc(w.iv),ic:w.m||'run',c:CC_[w.m||'run'],go:()=>push(Pre(MODE[w.m||'run'],{iv:w.iv,label:w.n}))})))}
 function Plans(){return List('Plans d\'entraînement',()=>[{t:'Plan 10 km · sem. 3/8',v:'Aujourd\'hui : Seuil 3 × 10 min',go:()=>push(Pre(MODE.run,{iv:WKS[1].iv,label:'Plan 10 km · Seuil'}))},{t:'Ajouter un plan',v:'Depuis l\'app COROS',go:()=>toast('Plans gérés dans l\'app COROS',1500)}])}
 function Tests(){return List('Tests de forme',()=>[{t:'Test de forme de course',v:'Échauffement puis effort progressif',ic:'pulse',c:'#5e5ce6',go:()=>push(Pre(MODE.run,{label:'Test de forme de course',test:1,iv:{rep:1,run:{t:'time',v:1200},rest:{t:'time',v:0},wu:true,cd:true}}))}])}
 
 /* ===== Écran de départ et réglages d'activité ===== */
-const ivLab=c=>c.t==='time'?fT(c.v):c.t==='dist'?fD(c.v)+' '+uD():'Libre';
+const ivLab=c=>c.t==='reps'?c.v+' sauts':c.t==='time'?fT(c.v):c.t==='dist'?fD(c.v)+' '+uD():'Libre';
 function Pre(m,o={}){const s=MS(m.id);
  const v=List(m.n,()=>{const L=[{t:'Démarrer',v:o.label&&o.label!==m.n?o.label:'',st:true,c:'#30d158',go:()=>tryStart()}];
-  if(m.lane)L.push(NM('Couloir',{get:()=>s.lane,set:x=>s.lane=x,min:1,max:8}));
+  if(SEQ_DEF[m.id]){seqItems(m,L);return L}
+  if(o.iv)WkSet(o,L,m);
+  if(m.id==='hyb')hyItems(L);
+  if(m.pool)L.push(poolCH(s));
+  if(m.id==='str')L.push(LINK('Alerte de repos',()=>{const r=s.restA=s.restA||{on:false,v:60};return List('Alerte de repos',()=>[TG('Alerte de repos',()=>r.on,x=>r.on=x),NM('Durée',{get:()=>r.v,set:x=>r.v=x,min:10,max:600,step:10,fast:3,fmt:fT})])},null,null,s.restA&&s.restA.on?fT(s.restA.v):OFF));
+  if(m.k==='ski')L.push(TG('Montée/descente auto',()=>s.skiAuto!==false,x=>s.skiAuto=x));
+  if(m.lane)L.push(trkCH(s),NM('Couloir',{get:()=>s.lane,set:x=>s.lane=x,min:1,max:8}));
   if(m.iv&&!o.iv)L.push(LINK('Intervalle simple',()=>IvSet(m,v),null,null,''));
   if(m.target)L.push(LINK('Course cible',()=>Target(m),null,null,{off:OFF,pacer:'Meneur d\'allure',dist:'Distance',time:'Temps'}[s.target.type]));
   if(m.nav)L.push(LINK('Navigation',()=>List('Navigation',()=>ROUTES.map((R,i)=>({t:R.n,v:`${fD(R.d)} ${uD()}`,ck:s.nav.route===i,go:()=>push(RouteOpt(i,true,m))}))),null,null,s.nav.route>=0?ROUTES[s.nav.route].n:'Aucun itinéraire'));
@@ -966,7 +987,7 @@ function Pre(m,o={}){const s=MS(m.id);
   return`<span class="${m.gps&&!ok?'blink':''}" style="width:26px;height:26px;color:${!m.gps?'#48484a':ok?'#30d158':'#8e8e93'}">${svg('sat')}</span><span class="st-gps">${[0,1,2,3,4].map(i=>`<i class="${i<g?'on':''}" style="height:${6+i*3}px;${i<g?'background:#fff':''}"></i>`).join('')}</span><span class="${hr?'':'blink'}" style="width:24px;height:24px;display:inline-block">${svg('heart','#ff453a').replace('fill="none"',hr?'fill="#ff453a"':'fill="none"')}</span>`},
   foot:()=>{const g=m.gps?Math.min(5,Math.floor(v.gp)):0,ok=!m.gps||g>=5;return`<div class="cen lfoot" style="top:254px;z-index:5;font-size:18px;font-weight:600;display:flex;justify-content:center;gap:8px;align-items:center">${ok?`<span>${hm(now())}</span><span style="display:flex;align-items:center;gap:3px"><span style="width:16px;height:16px;display:inline-block">${svg('bat')}</span>${m.gps?Math.round(battEst().gps)+' h':Math.round(S.bat)+' %'}</span>`:'<span style="color:#aeaeb2;font-weight:500">Recherche GPS…</span>'}</div>`}});
  v.t0=Date.now();v.gp=0;
- v.enter=()=>{v.t0=Date.now();v.gp=0;const spd=S.set.sat==='max'?.9:1.4;v.iv=setInterval(()=>{v.gp+=spd*.5*(.6+Math.random()*.8);if(cur()===v)draw()},500)};
+ v.enter=()=>{if(m.id==='hyb'&&!hyOf().mode)push(HyMode());v.t0=Date.now();v.gp=0;const spd=S.set.sat==='max'?.9:1.4;v.iv=setInterval(()=>{v.gp+=spd*.5*(.6+Math.random()*.8);if(cur()===v)draw()},500)};
  v.leave=()=>clearInterval(v.iv);
  function tryStart(){const ok=!m.gps||v.gp>=5;if(ok)go();else push(Confirm('GPS','Signal GPS en cours d\'acquisition. Démarrer quand même ?','Démarrer',go))}
  function go(){clearInterval(v.iv);startAct(m,o)}
@@ -998,18 +1019,20 @@ function ModeSet(m){const s=MS(m.id);return List('Paramètres',()=>{const L=[];
  if(m.c==='run'&&m.k!=='walk'&&m.k!=='hike')L.push(TG('Métronome',()=>s.metro.on,x=>s.metro.on=x),NM('Cadence du métronome',{get:()=>s.metro.bpm,set:x=>s.metro.bpm=x,min:120,max:220,unit:'ppm'}));
  if(m.d3)L.push(TG('Distance 3D',()=>s.d3,x=>s.d3=x));
  if(m.steps)L.push(NM('Pas par tour',{get:()=>s.stepsLap,set:x=>s.stepsLap=x,min:100,max:10000,step:100,fast:5}));
- if(m.pool)L.push(NM('Longueur du bassin',{get:()=>s.pool,set:x=>s.pool=x,min:15,max:150,unit:'m'}));
  L.push({t:'Rétablir par défaut',go:()=>push(Confirm('Paramètres','Rétablir les paramètres du mode ?','Rétablir',()=>{const d=modeDef(m);s.lap=d.lap;s.apause=d.apause;s.metro=d.metro;save()}))});return L})}
 function Target(m){const s=MS(m.id),t=s.target;return List('Course cible',()=>{const L=[CH('Type',[['off',OFF],['pacer','Meneur d\'allure'],['dist','Distance'],['time','Temps']],()=>t.type,x=>t.type=x)];
- if(t.type==='pacer')L.push(NM('Allure cible',{get:()=>t.pace,set:x=>t.pace=x,min:150,max:900,step:5,fmt:fP,unit:uP()}));
- if(t.type==='dist')L.push(NM('Distance cible',{get:()=>t.dist,set:x=>t.dist=x,min:1,max:100,unit:'km'}));
+ const D=[[5,'5 km'],[10,'10 km'],[21.0975,'Semi-marathon'],[42.195,'Marathon']];
+ if(t.type==='pacer'){L.push(CH('Distance',[[0,'Ignorer','Allure seule']].concat(D),()=>t.pd||0,x=>{t.pd=x;if(x)t.pace=Math.round(t.pace)}));
+  if(t.pd)L.push(NM('Temps cible',{get:()=>Math.round(t.pace*t.pd/60),set:x=>t.pace=x*60/t.pd,min:Math.ceil(2.5*t.pd),max:Math.floor(15*t.pd),fast:5,fmt:x=>fT(x*60)}));
+  else L.push(NM('Allure cible',{get:()=>t.pace,set:x=>t.pace=x,min:150,max:900,step:5,fmt:fP,unit:uP()}))}
+ if(t.type==='dist')L.push(CH('Distance cible',D.concat([['c','Personnalisée']]),()=>D.some(d=>d[0]===t.dist)?t.dist:'c',x=>{if(x==='c')t.c=1;else t.dist=x},null,null,()=>{if(t.c){delete t.c;push(Picker('Distance cible',{get:()=>Math.round(t.dist),set:x=>t.dist=x,min:1,max:100,unit:'km'}))}}));
  if(t.type==='time')L.push(NM('Temps cible',{get:()=>Math.round(t.time/60),set:x=>t.time=x*60,min:5,max:600,step:5,unit:'min'}));return L})}
-function IvSet(m,pre){const c=S.ivc=S.ivc||{rep:5,run:{t:'time',v:180},rest:{t:'time',v:90},wu:false,cd:false};
- const ph=(n,p)=>LINK(n,()=>List(n,()=>{const L=[CH('Type',[['time','Temps'],['dist','Distance'],['open','Libre','Fin avec Retour/Tour']],()=>p.t,x=>{p.t=x;p.v=x==='time'?120:x==='dist'?400:0})];if(p.t==='time')L.push(NM('Durée',{get:()=>p.v,set:x=>p.v=x,min:10,max:3600,step:10,fast:6,fmt:fT}));if(p.t==='dist')L.push(NM('Distance',{get:()=>p.v,set:x=>p.v=x,min:50,max:20000,step:50,fast:4,unit:'m'}));return L}),null,null,ivLab(p));
- return List('Entraînement',()=>{const L=[{t:'Démarrer l\'entraînement',st:true,c:'#5e5ce6',go:()=>{startAct(m,{iv:JSON.parse(JSON.stringify(c)),label:'Intervalles'})}},NM('Répétitions',{get:()=>c.rep,set:x=>{c.rep=x;if(!x)c.cd=false},min:0,max:50,fmt:x=>x?String(x):'Illimité'}),ph('Course',c.run),ph('Repos',c.rest),TG('Échauffement',()=>c.wu,x=>c.wu=x)];
+function IvSet(m,pre){const X=m.c==='run'?0:(S.ivm=S.ivm||{}),c=X?(X[m.id]=X[m.id]||{nm:m.id==='rope'?'Sauts':'Effort',rep:5,run:m.id==='rope'?{t:'reps',v:100}:{t:'time',v:180},rest:{t:'time',v:m.id==='rope'?30:90},wu:false,cd:false}):S.ivc=S.ivc||{rep:5,run:{t:'time',v:180},rest:{t:'time',v:90},wu:false,cd:false},rp=m.id==='rope';
+ const ph=(n,p)=>LINK(n,()=>List(n,()=>{const L=[CH('Type',[['time','Temps'],rp?['reps','Sauts']:['dist','Distance'],['open','Libre','Fin avec Retour/Tour']].filter(q=>q[0]!=='reps'||p===c.run),()=>p.t,x=>{p.t=x;p.v=x==='time'?120:x==='dist'?400:x==='reps'?100:0})];if(p.t==='reps')L.push(NM('Sauts',{get:()=>p.v,set:x=>p.v=x,min:10,max:5000,step:10,fast:5}));if(p.t==='time')L.push(NM('Durée',{get:()=>p.v,set:x=>p.v=x,min:10,max:3600,step:10,fast:6,fmt:fT}));if(p.t==='dist')L.push(NM('Distance',{get:()=>p.v,set:x=>p.v=x,min:50,max:20000,step:50,fast:4,unit:'m'}));return L}),null,null,ivLab(p));
+ return List('Entraînement',()=>{const L=[{t:'Démarrer l\'entraînement',st:true,c:'#5e5ce6',go:()=>{startAct(m,{iv:JSON.parse(JSON.stringify(c)),label:'Intervalles'})}},NM('Répétitions',{get:()=>c.rep,set:x=>{c.rep=x;if(!x)c.cd=false},min:0,max:50,fmt:x=>x?String(x):'Illimité'}),ph(c.nm||'Course',c.run),ph('Repos',c.rest),TG('Échauffement',()=>c.wu,x=>c.wu=x)];
   if(c.rep)L.push(TG('Retour au calme',()=>c.cd,x=>c.cd=x));return L})}
 function ActSet(m){return List('Paramètres d\'activité',()=>[LINK('Alertes d\'activité',()=>Alerts(m),'bell','#ff9f0a',alSum(m)),LINK('Raccourcis',()=>Shortcuts(m),'slid','#8e8e93'),LINK('Bouton Action',()=>ActBtn(m),'face','#8e8e93'),LINK('Paramètres',()=>ModeSet(m),'gear','#8e8e93')])}
-function voice(){showOv({cls:'al',st:'--c:#5e5ce6',html:`<div class="rg"></div><div class="ai blink">${svg('mic')}</div><div class="at">Contrôle vocal (bêta)</div><div class="as" style="padding:0 50px;margin-top:6px">Anglais uniquement sur la montre. Non simulé.</div>`,ms:2600})}
+function voice(){if(!S.set.phone){toast('Téléphone requis',1400,'mic');return}showOv({cls:'al',st:'--c:#5e5ce6',html:`<div class="rg"></div><div class="ai blink">${svg('mic')}</div><div class="at">Contrôle vocal (bêta)</div><div class="as" style="padding:0 50px;margin-top:6px">J'écoute… Choisissez une phrase dans le panneau « Simulateur » (anglais uniquement).</div>`,ms:15000});OV.voice=1;const e=$('#vocs');if(e)e.innerHTML=vocHTML()}
 function factory(){const keep={tOff:0};S=defaults();Object.assign(S,keep);save();A=null;susp=null;SW.run=false;SW.acc=0;SW.laps=[];TMR=null;NAP=null;
  stack=[FACE];booting=true;$('#sc').innerHTML=`<div class="v pk"><div style="font-size:30px;font-weight:600;letter-spacing:.02em">PACE 4</div><div class="sm" style="margin-top:8px">Redémarrage…</div></div>`;lastV=null;OV=null;$('#ovl').innerHTML='';
  setTimeout(()=>{booting=false;applyScr();draw(true);refreshPanel(true)},1800)}
@@ -1020,18 +1043,19 @@ const KP={run:{v:3.125,hr:152,cad:172,pw:262},trail:{v:2.65,hr:150,cad:166,pw:25
 const runLike=m=>m.k==='run'||m.k==='trail';
 const nomBase=m=>runLike(m)?320*(m.k==='trail'?1.18:1):(KP[m.k]&&KP[m.k].v?1000/KP[m.k].v:0);
 function hPages(){if(!A)return[];return['map','media','compass'].filter(k=>A.s.ap[k]&&(k!=='map'||A.m.gps))}
-function dPages(){const P=A.s.pages.map(p=>({k:'d',p}));if(A.iv)P.unshift({k:'iv'});if(A.s.target.type!=='off'&&runLike(A.m)&&!A.iv)P.push({k:'tg'});return P}
+function dPages(){const P=A.s.pages.map(p=>({k:'d',p}));if(modePage())P.unshift({k:'mode'});if(A.iv)P.unshift({k:'iv'});if(A.s.target.type!=='off'&&runLike(A.m)&&!A.iv&&!A.tri)P.push({k:'tg'});return P}
 function buildIv(c){const ph=[];if(c.wu)ph.push({k:'wu',n:'Échauffement',t:'open',v:0});const n=c.rep||200;
- for(let i=0;i<n;i++){ph.push({k:'run',n:'Course',t:c.run.t,v:c.run.v,r:i+1});if((c.rest.t==='open'||c.rest.v>0)&&i<n-1)ph.push({k:'rest',n:'Repos',t:c.rest.t,v:c.rest.v,r:i+1})}
+ for(let i=0;i<n;i++){ph.push({k:'run',n:c.nm||'Course',t:c.run.t,v:c.run.v,r:i+1});if((c.rest.t==='open'||c.rest.v>0)&&i<n-1)ph.push({k:'rest',n:'Repos',t:c.rest.t,v:c.rest.v,r:i+1})}
  if(c.cd&&c.rep)ph.push({k:'cd',n:'Retour au calme',t:'open',v:0});return ph}
-function startAct(m,o={}){const s=MS(m.id);
- A={m,s,o,label:o.label||m.n,t:0,tt:0,dist:0,paused:false,ap:false,done:false,hr:clamp(dHR+62,110,140),pace:nomBase(m),spd:0,cad:0,pw:0,
+function mkA(m,o={}){const s=MS(m.id);
+ return{m,s,o,label:o.label||m.n,t:0,tt:0,dist:0,paused:false,ap:false,done:false,hr:clamp(dHR+62,110,140),pace:nomBase(m),spd:0,cad:0,pw:0,
   alt:S.calAlt||112,alt0:S.calAlt||112,gain:0,loss:0,grade:0,kcal:0,steps:0,trimp:0,hs:0,hm:0,cs:0,ps:0,z:[0,0,0,0,0,0],laps:[],lap:{t0:0,d0:0,h:0,p:0},
   page:0,hp:-1,lbl:Date.now(),x:0,y:0,hd:Math.random()*6.28,trk:[[0,0]],ld:0,pins:0,nA:0,
   al:{hr:{s:0,l:-1e9},pace:{s:0,l:-1e9},cad:{s:0,l:-1e9},power:{s:0,l:-1e9},speed:{s:0,l:-1e9},dist:{n:0,la:0},nutri:{n:0}},
-  mapZ:1,route:s.nav.route>=0&&m.gps?ROUTES[s.nav.route]:null,bts:false,tbt:0,far:false,as:Date.now()};
- if(o.iv)A.iv={ph:buildIv(o.iv),i:0,t0:0,d0:0,done:false,c:o.iv};
- stack=[FACE];push(ActView());fb('alert');toast('Activité démarrée',1200);lastIn=Date.now();refreshPanel()}
+  mapZ:1,route:s.nav.route>=0&&m.gps?ROUTES[s.nav.route]:null,bts:false,tbt:0,far:false,as:Date.now()}}
+function startAct(m,o={}){if(SEQ_DEF[m.id]){startSeq(m);return}
+ A=mkA(m,o);A.rA=A.alt;if(o.iv)A.iv={ph:buildIv(o.iv),i:0,t0:0,d0:0,j0:0,done:false,c:o.iv,wk:!!o.label&&o.label!=='Intervalles'};
+ modeInit();stack=[FACE];push(ActView());fb('alert');toast('Activité démarrée',1200);lastIn=Date.now();refreshPanel();modeStart()}
 function routePos(R,d,rev){if(!R.cum){R.cum=[0];for(let i=1;i<R.pts.length;i++){const a=R.pts[i-1],b=R.pts[i];R.cum.push(R.cum[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1]))}}
  const L=R.cum[R.cum.length-1];let x=d%L;if(rev)x=L-x;let i=1;while(i<R.cum.length-1&&R.cum[i]<x)i++;const a=R.pts[i-1],b=R.pts[i],f=(x-R.cum[i-1])/((R.cum[i]-R.cum[i-1])||1);
  return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])+(rev?Math.PI:0)]}
@@ -1040,23 +1064,24 @@ function engine(dt){if(!inAct())return;A.tt+=dt;if(A.paused)return;
  if(s.apause&&m.gps&&still){if(!A.ap){A.ap=true;toast('Pause auto',1400);fb('alert')}return}
  if(A.ap){A.ap=false;toast('Reprise auto',1200);fb('alert')}
  A.t+=dt;
- const nb=nomBase(m);let base=runLike(m)?S.sim.pace*(m.k==='trail'?1.18:1):nb;
+ const nb=nomBase(m);let base=modeStep(dt,runLike(m)?S.sim.pace*(m.k==='trail'?1.18:1):nb,nb);if(A.paused)return;
  const ph=A.iv&&!A.iv.done?A.iv.ph[A.iv.i]:null;
  if(ph&&base){if(ph.k==='run')base*=.9;else if(ph.k==='rest')base*=1.45;else base*=1.12}
  const tp=base?base*(1+.025*Math.sin(A.t/50))+nz()*2.5:0;
- A.pace+=(tp-A.pace)*Math.min(1,.25*dt);
+ if(base&&!A.pace)A.pace=tp;if(base)A.pace+=(tp-A.pace)*Math.min(1,.25*dt);
  const v=(!base||still)?0:1000/A.pace;A.spd=v;
- const rel=base?nb/base:1;let tg;
+ const rel=base&&nb&&m.k!=='ski'?nb/base:1;let tg;
  if(S.sim.hrMode==='man')tg=S.sim.hr;
- else{tg=kp.hr*rel**.55+6.5*Math.sin(A.t/47)+3.5*Math.sin(A.t/11+1);if(ph){if(ph.k==='run')tg+=8;if(ph.k==='rest')tg-=22}if(still)tg-=20;if(A.t<75)tg-=(75-A.t)*.3}
+ else{tg=kp.hr*rel**.55+6.5*Math.sin(A.t/47)+3.5*Math.sin(A.t/11+1);if(ph){if(ph.k==='run')tg+=8;if(ph.k==='rest')tg-=22}if(still)tg-=20;tg+=A.hrx||0;if(A.trans)tg=Math.min(tg,118);if(A.t<75&&!A.tri)tg-=(75-A.t)*.3}
  A.hr=clamp(A.hr+(tg-A.hr)*Math.min(1,(S.sim.hrMode==='man'?.35:.08)*dt)+nz()*.5,40,225);
  A.cad=kp.cad&&v>0?kp.cad*rel**.35+nz()*1.5:0;
+ if(A.rope)A.cad=A.rope.v;
  A.pw=kp.pw&&v>0?kp.pw*rel**1.15+nz()*5:0;
  const d=v*dt;A.dist+=d;
  const amp=(m.k==='trail'||m.k==='hike')?4:1;
- const na=m.gps?A.alt0+amp*(9*Math.sin(A.dist/700)+4*Math.sin(A.dist/230+1)):A.alt;
+ const na=A.ski?A.ski.alt:A.route?A.rA+profAt(A.route,routeD())-profAt(A.route,0):m.gps?A.alt0+amp*(9*Math.sin(A.dist/700)+4*Math.sin(A.dist/230+1)):A.alt;
  const da=na-A.alt;if(da>0)A.gain+=da;else A.loss-=da;A.grade=d>0?da/d:0;A.alt=na;
- if(A.route){const p=routePos(A.route,A.dist,s.nav.rev);A.x=p[0];A.y=p[1];A.hd=p[2];
+ if(A.route){const p=routePos(A.route,Math.max(0,routeD()),s.nav.rev);checkHills();A.x=p[0];A.y=p[1];A.hd=p[2];
   if(s.nav.tbt&&(m.id==='run'||m.id==='trail')&&A.dist-A.tbt>650){A.tbt=A.dist;toast(Math.random()<.5?'Virage à gauche dans 50 m':'Virage à droite dans 50 m',1800,'nav');fb('alert')}}
  else{A.hd+=nz()*.05*Math.sqrt(dt);A.x+=Math.cos(A.hd)*d;A.y+=Math.sin(A.hd)*d}
  if(A.dist-A.ld>15){A.ld=A.dist;A.trk.push([A.x,A.y]);if(A.trk.length>2000)A.trk.splice(1,1)}
@@ -1067,27 +1092,28 @@ function engine(dt){if(!inAct())return;A.tt+=dt;if(A.paused)return;
  S.daily.ex+=dt/60;
  S.bat=Math.max(1,S.bat-dt/((m.gps?(S.set.sat==='max'?26:41):110)*3600)*100);
  const lapped=checkLaps();checkAlerts(lapped);if(A.iv)checkIv()}
-const liveTL=()=>A?A.trimp:0;
+const liveTL=()=>A?seqSum('trimp'):0;
 const teA=tl=>clamp(tl/26,0,5.5);
 const teN=z=>clamp((z[4]+z[5]*2)/420,0,5);
 const liveTE=()=>teA(liveTL());
 const TEL=x=>x<1?'Inefficace':x<2?'Récupération':x<3?'Maintien':x<4?'Amélioration':x<5?'Optimisé':'Surcharge';
-function checkLaps(){const s=A.s;
+function checkLaps(){const s=A.s;if(A.trans||A.ski||A.str||A.pool||A.hy)return false;
  if(s.lap.mode==='dist'){if(A.dist-A.lap.d0>=s.lap.v*1000){doLap('auto');return true}}
  else if(s.lap.mode==='alert'){const n=Math.floor(A.dist/(s.lap.v*1000));if(n>A.al.dist.la){A.al.dist.la=n;fireA('#40a9ff','dist','Distance',fD(n*s.lap.v*1000)+' '+uD(),'Alerte de distance seule');return true}}
  else if(s.lap.mode==='pos'&&A.m.gps){const dd=Math.hypot(A.x,A.y);if(dd>300)A.far=true;if(A.far&&dd<40&&A.dist-A.lap.d0>300){A.far=false;doLap('auto');return true}}
  return false}
 function doLap(kind,quiet){const L=A.lap,lt=A.t-L.t0,ld=A.dist-L.d0;if(lt<2){if(!quiet)toast('Tour trop court',900);return}
- const lp={t:lt,d:ld,hr:L.h/lt,pw:L.p/lt,k:kind};A.laps.push(lp);A.lastLap=lp;A.lap={t0:A.t,d0:A.dist,h:0,p:0};if(quiet)return;
+ const lp={t:lt,d:ld,hr:L.h/lt,pw:L.p/lt,k:kind},old={...L};A.laps.push(lp);A.lastLap=lp;A.lap={t0:A.t,d0:A.dist,h:0,p:0};if(quiet)return;
  fb('alert');const n=A.laps.length,run=runLike(A.m);
- showOv({cls:'al',st:'--c:'+S.set.theme,html:`<div class="rg" style="animation:none;opacity:.85"></div><div class="at" style="font-size:20px;color:#aeaeb2">Tour ${n}${kind==='auto'?' · auto':''}</div><div class="av" style="color:#fff">${fT(lt)}</div><div class="kvs" style="position:static;margin-top:10px;width:180px;font-size:19px">${ld>5?`<span>Distance</span><b>${fD(ld)} ${uD()}</b>`:''}${ld>5&&run?`<span>Allure</span><b style="color:#40a9ff">${fP(lt/ld*1000)}</b>`:''}<span>FC moy.</span><b style="color:#ff453a">${Math.round(lp.hr)}</b></div>`,ms:6000})}
+ showOv({cls:'al',st:'--c:'+S.set.theme,html:`<div class="rg" style="animation:none;opacity:.85"></div><div class="at" style="font-size:20px;color:#aeaeb2">Tour ${n}${kind==='auto'?' · auto':''}</div><div class="av" style="color:#fff">${fT(lt)}</div><div class="kvs" style="position:static;margin-top:10px;width:180px;font-size:19px">${ld>5?`<span>Distance</span><b>${dTxt(ld,A.m)}</b>`:''}${ld>5&&(run||isSw(A.m))?`<span>Allure</span><b style="color:#40a9ff">${avgTxt(lt,ld,A.m)}</b>`:''}<span>FC moy.</span><b style="color:#ff453a">${Math.round(lp.hr)}</b></div>${kind==='man'&&!isSw(A.m)?'<div class="as" style="font-size:15px;margin-top:8px">Retour : annuler le tour</div>':''}`,ms:8000});
+ OV.key=k=>{if(kind==='man'&&!isSw(A.m)&&k==='back'){A.laps.pop();A.lastLap=A.laps[A.laps.length-1];A.lap={t0:old.t0,d0:old.d0,h:old.h+A.lap.h,p:old.p+A.lap.p};toast('Tour annulé',1200)}closeOv();if(k==='press')input(k)}}
 let lastART=0;
 function rng(k,val,min,max,cb){const a=A.al[k],v=Math.round(val),st=v>max?1:v<min?-1:0;
  if(!st){if(max-min<3||(v>min&&v<max))a.s=0;return}
  if((st!==a.s||A.t-a.l>=60)&&Date.now()-lastART>8000){a.s=st;a.l=A.t;lastART=Date.now();cb(st)}}
 function fireA(c,ic,t,v,sub){alertOv(c,ic,t,v,sub,4500);fb('alert',true);A.nA++;LOG.unshift(`${fT(A.t)} · ${t}${v?' ('+v+')':''}`);LOG.length=Math.min(LOG.length,6)}
 const LOG=[];
-function checkAlerts(lapped){const al=A.s.al,m=A.m,has=k=>m.al.includes(k)&&al[k]&&al[k].on;
+function checkAlerts(lapped){if(A.trans||(A.tri&&MS(A.tri.m.id).alOn===false))return;const al=A.s.al,m=A.m,has=k=>m.al.includes(k)&&al[k]&&al[k].on;
  if(has('hr')&&S.set.ohr)rng('hr',A.hr,al.hr.min,al.hr.max,st=>fireA(st>0?'#ff453a':'#40a9ff',st>0?'up':'down',st>0?'FC trop élevée':'FC trop basse',String(Math.round(A.hr)),`Plage ${al.hr.min}–${al.hr.max} bpm`));
  if(has('pace')&&A.spd>.3)rng('pace',A.pace,al.pace.min,al.pace.max,st=>fireA('#40a9ff',st>0?'down':'up',st>0?'Allure trop lente':'Allure trop rapide',fP(A.pace),`Plage ${fP(al.pace.min)}–${fP(al.pace.max)} ${uP()}`));
  if(has('speed')&&A.spd>.3)rng('speed',A.spd*3.6,al.speed.min,al.speed.max,st=>fireA('#40a9ff',st>0?'up':'down',st>0?'Vitesse trop élevée':'Vitesse trop basse',fS(A.spd),`Plage ${al.speed.min}–${al.speed.max} km/h`));
@@ -1095,19 +1121,220 @@ function checkAlerts(lapped){const al=A.s.al,m=A.m,has=k=>m.al.includes(k)&&al[k
  if(has('power')&&A.pw)rng('power',A.pw,al.power.min,al.power.max,st=>fireA('#ff9f0a',st>0?'up':'down',st>0?'Puissance trop élevée':'Puissance trop basse',Math.round(A.pw)+' W',`Plage ${al.power.min}–${al.power.max} W`));
  if(has('dist')){const n=Math.floor(A.dist/(al.dist.v*1000));if(n>A.al.dist.n){A.al.dist.n=n;if(!lapped)fireA('#40a9ff','dist','Distance',fD(n*al.dist.v*1000)+' '+uD(),'Alerte de distance');else fb('alert')}}
  if(has('nutri')){const n=Math.floor(A.t/(al.nutri.v*60));if(n>A.al.nutri.n){A.al.nutri.n=n;fireA('#30d158','fire','Nutrition','','Pensez à boire et à manger')}}}
-function checkIv(){const I=A.iv;if(I.done)return;const p=I.ph[I.i];if(p.t==='open')return;const pr=p.t==='time'?A.t-I.t0:A.dist-I.d0;if(pr>=p.v)nextPh()}
-function nextPh(){const I=A.iv;doLap('iv',true);I.i++;I.t0=A.t;I.d0=A.dist;
- if(I.i>=I.ph.length){I.done=true;fireA('#5e5ce6','check','Entraînement terminé','','Poursuivez librement');return}
- const q=I.ph[I.i];fireA(q.k==='rest'?'#30d158':q.k==='run'?'#ff6a3d':'#5e5ce6',q.k==='rest'?'pause':q.k==='run'?'run':'clock',q.n+(q.r?` ${q.r}/${I.c.rep||'∞'}`:''),q.t==='time'?fT(q.v):q.t==='dist'?fD(q.v)+' '+uD():'',q.t==='open'?'Retour/Tour pour continuer':'')}
+function checkIv(){const I=A.iv;if(I.done)return;const p=I.ph[I.i];if(p.t==='open')return;const pr=p.t==='time'?A.t-I.t0:p.t==='reps'?A.rope.j-I.j0:A.dist-I.d0;if(pr<p.v)return;if(I.wk&&S.wkAuto===false){if(!I.late){I.late=true;fireA('#5e5ce6','clock','Étape terminée','','Retour : étape suivante')}return}nextPh()}
+function nextPh(man){const I=A.iv,bk={i:I.i,t0:I.t0,d0:I.d0,j0:I.j0},ol={...A.lap},nl=A.laps.length;doLap('iv',true);I.i++;I.late=false;I.t0=A.t;I.d0=A.dist;I.j0=A.rope?A.rope.j:0;
+ if(I.i>=I.ph.length){I.done=true;if(I.wk&&S.wkEnd)pauseA();fireA('#5e5ce6','check','Entraînement terminé','',I.wk&&S.wkEnd?'Activité en pause':'Poursuivez librement');return}
+ const q=I.ph[I.i];fireA(q.k==='rest'?'#30d158':q.k==='run'?'#ff6a3d':'#5e5ce6',q.k==='rest'?'pause':q.k==='run'?'run':'clock',q.n+(q.r?` ${q.r}/${I.c.rep||'∞'}`:''),q.t==='time'?fT(q.v):q.t==='dist'?fD(q.v)+' '+uD():q.t==='reps'?q.v+' sauts':'',man?'Retour : étape précédente':q.t==='open'?'Retour/Tour pour continuer':'');
+ if(man)OV.key=k=>{if(k==='back'){Object.assign(I,bk);if(A.laps.length>nl)A.laps.pop();A.lap={t0:ol.t0,d0:ol.d0,h:ol.h+A.lap.h,p:ol.p+A.lap.p};toast('Étape annulée',1200)}closeOv()}}
+
+/* ===== coros-fonctions-pace4 : triathlon, multisport et modes à étapes =====
+   Comportements repris de l'aide COROS (Triathlon, Multisport, Strength, Pool Swim, Ski, Jump Rope,
+   Hybrid Fitness, Dial Press). Le dessin exact de ces écrans n'est pas documenté : il est approché. */
+const bigV=(top,fs,t,c)=>`<div class="cen" style="top:${top}px;font-size:${fs}px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:${c||'#fff'}">${t}</div>`;
+const smV=(top,t,c)=>`<div class="cen" style="top:${top}px;font-size:18px;font-weight:500;color:${c||'#aeaeb2'}">${t}</div>`;
+const kvV=(top,rows)=>`<div class="kvs" style="top:${top}px;left:58px;right:58px;font-size:18px;gap:4px 10px">${rows.map(([a,b,c])=>`<span>${a}</span><b${c?` style="color:${c}"`:''}>${b}</b>`).join('')}</div>`;
+/* La natation se lit en mètres et par 100 m, les autres sports en km. */
+const isSw=m=>m.k==='swim';
+const dTxt=(d,m)=>isSw(m)?`${thou(imp()?d/.9144:d)} ${imp()?'yd':'m'}`:`${fD(d)} ${uD()}`;
+const swP=spk=>{const v=Math.round(spk/10*(imp()?.9144:1));return!isFinite(spk)||v<=0||v>600?'--:--':`${Math.floor(v/60)}:${pad(v%60)}`};
+const swU=()=>imp()?'/100yd':'/100m';
+function avgTxt(t,d,m){if(d<5||t<1)return'--';return isSw(m)?`${swP(t/d*1000)} ${swU()}`:m.c==='bike'||m.k==='ski'?`${fS(d/t)} ${uS()}`:`${fP(t/d*1000)} ${uP()}`}
+
+/* --- Triathlon et Multisport : suite de sports séparés par des transitions --- */
+const SEQ_DEF={tri:['ows','bike','run'],multi:['run','bike']};
+const TRI_OPT=['run','bike','ows','pool'];
+const MULTI_OPT=['run','indoor','trail','track','walk','hike','bike','gravel','ibike','mtb','ows','pool','flat','rowing','xc','str','gpsc','gymc','irow','rope'];
+const SEQ_MAX=5;
+const sName=id=>({ows:'Eau libre',pool:'Piscine'}[id]||MODE[id].n);
+const seqOf=m=>{const s=MS(m.id);if(!Array.isArray(s.seq)||!s.seq.length)s.seq=SEQ_DEF[m.id].slice();return s.seq};
+const seqNext=T=>T.i+1<T.seq.length?T.i+1:T.rep?0:-1;
+const seqSum=k=>A.tri?A.tri.segs.reduce((a,x)=>a+x[k],0)+A[k]:A[k];
+function seqItems(m,L){const s=MS(m.id),q=seqOf(m);L[0].v=q.map(sName).join(' › ');
+ if(m.id==='multi')L.push(LINK('Activité',()=>SeqEdit(m),null,null,`${q.length} activités`),TG('Répéter',()=>!!s.rep,x=>s.rep=x));
+ L.push(TG('Alertes d\'activité',()=>s.alOn!==false,x=>s.alOn=x));
+ if(m.id==='tri')L.push(LINK('Personnalisé',()=>List('Personnalisé',()=>q.map((_,i)=>CH(`Sport ${i+1}`,TRI_OPT.map(id=>[id,sName(id)]),()=>q[i],x=>q[i]=x))),null,null,'Choisir les 3 sports'))}
+function SeqEdit(m){const q=seqOf(m),pick=f=>List('Activité',()=>MULTI_OPT.map(id=>({t:sName(id),go:()=>{f(id);save();pop()}})));
+ return List('Activité',()=>{const L=q.map((id,i)=>({t:`${i+1}. ${sName(id)}`,go:()=>push(List(sName(q[i]),()=>{const K=[{t:'Remplacer',go:()=>{pop();push(pick(x=>q[i]=x))}}];if(q.length>2)K.push({t:'Supprimer',go:()=>{q.splice(i,1);save();pop()}});return K}))}));
+  if(q.length<SEQ_MAX)L.push({t:'Ajouter une activité',go:()=>push(pick(x=>q.push(x)))});return L})}
+function startSeq(m){const s=MS(m.id);seqSeg({m,seq:seqOf(m).slice(),i:0,rep:m.id==='multi'&&!!s.rep,segs:[],n:0},0,null);
+ stack=[FACE];push(ActView());fb('alert');toast(`Départ : ${sName(A.m.id)}`,1400);lastIn=Date.now();refreshPanel();modeStart()}
+/* Crée l'activité du sport n° i de la suite T, en gardant la FC et l'itinéraire du sport précédent. */
+function seqSeg(T,i,prev){T.i=i;A=mkA(MODE[T.seq[i]]);A.tri=T;A.label=`${T.m.n} · ${sName(A.m.id)}`;A.route=null;
+ if(prev){A.hr=prev.hr;if(prev.route){A.route=prev.route;A.rd0=(prev.rd0||0)-prev.dist;A.rA=prev.alt;A.alt=prev.alt;A.x=prev.x;A.y=prev.y;A.trk=[[prev.x,prev.y]]}}
+ modeInit()}
+function toTrans(){const T=A.tri,p=A,to=seqNext(T);if(to<0)return;if(OV)closeOv();p.paused=false;T.segs.push(p);T.n++;
+ A=mkA({...T.m,k:'gym'});A.tri=T;A.route=null;A.hr=p.hr;A.trans={n:T.n,to};A.label=`${T.m.n} · Transition ${T.n}`;popTo(2);fb('alert');refreshPanel()}
+function nextSport(){const T=A.tri,x=A;T.segs.push(x);seqSeg(T,x.trans.to,T.segs[T.segs.length-2]);A.hr=x.hr;popTo(2);fb('alert');toast(`Départ : ${sName(A.m.id)}`,1400);refreshPanel();modeStart()}
+/* Retour pendant la transition : elle est annulée et son temps est rendu au sport précédent. */
+function prevSport(){const T=A.tri,x=A,dt=x.t;A=T.segs.pop();T.n--;const d=A.spd*dt;A.t+=dt;A.tt+=x.tt;A.dist+=d;A.hs+=A.hr*dt;A.cs+=A.cad*dt;A.ps+=A.pw*dt;A.z[zoneOf(A.hr)]+=dt;A.lap.h+=A.hr*dt;A.lap.p+=A.pw*dt;A.kcal+=x.kcal;A.trimp+=x.trimp;
+ draw(true);fb('alert');toast(`Retour : ${sName(A.m.id)}`,1400);refreshPanel()}
+function SeqMenu(){const T=A.tri;const v=List('',()=>[{t:'Transition',v:`Suivant : ${sName(T.seq[seqNext(T)])}`,st:true,c:'#30d158',go:toTrans},{t:'Pause',st:true,c:'#ffd60a',go:()=>{pop();pauseA()}},{t:'Pages de données',go:()=>pop()}],
+ {head:()=>`<div class="bk" style="height:104px"></div><div class="cen" style="top:30px;z-index:5"><div style="font-size:18px;font-weight:600;color:${CC_[A.m.c]}">${esc(sName(A.m.id))}</div><div style="font-size:20px;margin-top:2px">${fT(A.t)} · ${dTxt(A.dist,A.m)}</div></div>`,cy:172});
+ v.back=()=>pop();v.backLong=()=>push(Toolbox());return v}
+function transHTML(){const T=A.tri,nx=MODE[T.seq[A.trans.to]],pv=T.segs[T.segs.length-1];
+ return smV(46,`Transition ${A.trans.n}`,'#ffd60a')+bigV(76,68,fT(A.t))+smV(148,`Total ${fT(seqSum('t'))} · <span style="color:#ff453a">${Math.round(A.hr)}</span>`)
+  +`<div class="cen" style="top:180px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:24px;font-weight:600;color:${CC_[nx.c]}"><span style="width:26px;height:26px">${svg(nx.ic)}</span>${esc(sName(nx.id))}</div>`
+  +`<div class="cen" style="top:220px;font-size:15px;line-height:1.3;color:#8e8e93">Molette : démarrer<br>Retour : ${esc(sName(pv.m.id))}</div>`}
+/* Options de pause › Changer d'activité : la suite est enregistrée comme un Multisport. */
+function ChangeAct(){return List('Changer d\'activité',()=>MULTI_OPT.filter(id=>id!==A.m.id).map(id=>({t:sName(id),ic:MODE[id].ic,c:CC_[MODE[id].c],go:()=>{const p=A;let T=p.tri;if(!T)T=p.tri={m:MODE.multi,seq:[p.m.id],i:0,rep:false,segs:[],n:0};
+ T.segs.push(p);T.seq.push(id);seqSeg(T,T.seq.length-1,p);popTo(2);fb('alert');toast(`Départ : ${sName(id)}`,1400);refreshPanel();modeStart()}})),{glyph:1})}
+
+/* --- Étapes propres à certains modes --- */
+const PARTS=['Corps entier','Épaules','Poitrine','Dos','Abdominaux','Jambes et hanches','Bras'];
+const HST=[['SkiErg',240],['Sled Push',150],['Sled Pull',180],['Burpees sautés',260],['Rameur',250],['Marche du fermier',120],['Fentes lestées',260],['Wall Balls',300]];
+const HTEST=[{n:'Course 1 km',run:1},{n:'50 burpees'},{n:'100 fentes'},{n:'Rameur 1 km'},{n:'30 pompes'},{n:'100 wall balls'}];
+const hyOf=()=>{const s=MS('hyb');return s.hy=s.hy||{mode:'',fmt:'solo',st:HST.map(()=>true),auto:true,rest:'man',rv:60}};
+function hyPlan(){const h=hyOf();if(h.mode==='test')return HTEST.map(x=>({...x}));if(h.mode==='train')return[{n:'Événement 1'}];
+ const L=[];HST.forEach(([n,w],i)=>{if(h.fmt==='relay'&&!h.st[i])return;if(L.length&&h.fmt==='relay')L.push({n:'Repos',rest:1});L.push({n:'Course 1 km',run:1},{n,w})});return L}
+function modeInit(){const m=A.m;
+ if(m.id==='str')A.str={part:PARTS[0],rep:0,t0:0,rest:false,r0:0,al:false,sets:[]};
+ if(m.pool)A.pool={rest:false,auto:false,drill:false,t0:0,d0:0,r0:0,st:0,sets:[]};
+ if(m.k==='ski'){A.alt=A.alt0=1850;A.ski={down:true,alt:1850,top:1850,t0:0,d0:0,v0:1850,h0:0,nD:1,nU:0,runs:[]}}
+ if(m.id==='rope')A.rope={j:0,v:126,max:0,c:0,best:0,stops:0,off:0};
+ if(m.id==='hyb')A.hy={ev:hyPlan(),i:0,t0:0,d0:0,h0:0,n:1,fin:false,done:[]}}
+const modeStart=()=>{if(A.str)push(PartSel())};
+function PartSel(){return List('Zone musculaire',()=>PARTS.map(p=>({t:p,ck:A.str.part===p,go:()=>{A.str.part=p;pop();if(A.paused)resume()}})))}
+/* Avance les étapes du mode et rend l'allure de base à simuler (0 = sur place). */
+function modeStep(dt,base,nb){A.hrx=0;
+ if(A.str){const X=A.str;if(X.rest){A.hrx=-22;const r=A.s.restA;if(r&&r.on&&!X.al&&A.t-X.r0>=r.v){X.al=true;fireA('#30d158','clock','Repos terminé',fT(r.v),'Retour : série suivante')}}else X.rep+=dt/3}
+ if(A.pool){const P=A.pool,st=S.sim.still;if(st&&!P.rest&&!P.drill){poolEnd();P.auto=P.rest}else if(!st&&P.rest&&P.auto)poolGo();
+  if(P.rest){A.hrx=-20;return 0}if(P.drill)return 0;P.st+=A.spd*dt*.72}
+ if(A.ski){const K=A.ski;if(S.sim.still)return base;const auto=A.s.skiAuto!==false;
+  if(K.down){K.alt=Math.max(900,K.alt-A.spd*.17*dt);if(auto&&K.v0-K.alt>=320)skiFlip();else return nb}
+  else{K.alt=Math.min(K.top,K.alt+2.4*dt);if(auto&&K.alt>=K.top)skiFlip()}
+  return A.ski.down?nb:385}
+ if(A.rope){const R=A.rope;if(S.sim.still||R.off>0||(A.iv&&!A.iv.done&&A.iv.ph[A.iv.i].k==='rest')){if(R.off>0)R.off-=dt;R.v=0;return 0}
+  if(!R.v)R.v=126;R.v=clamp(R.v+nz()*4+(126-R.v)*.1,96,168);const n=R.v/60*dt;R.j+=n;R.c+=n;R.max=Math.max(R.max,R.v);R.best=Math.max(R.best,R.c);if(R.c>40&&Math.random()<dt/60){R.stops++;R.c=0;R.off=2}}
+ if(A.hy&&!A.hy.fin){const H=A.hy,e=H.ev[H.i],h=hyOf(),t=A.t-H.t0;
+  if((h.mode==='race'&&h.auto&&(e.run?A.dist-H.d0>=1000:e.w&&t>=e.w))||(e.rest&&e.w&&t>=e.w))hyNext();
+  const c=A.hy.fin?null:H.ev[H.i];if(c&&c.rest)A.hrx=-20;return c&&c.run?S.sim.pace:0}
+ return base}
+const avgHR=(t0,h0)=>A.t>t0?(A.hs-h0)/(A.t-t0):A.hr;
+/* Musculation : Retour termine la série (repos), puis lance la suivante. */
+function strNext(){const X=A.str;if(X.rest){X.rest=false;X.rep=0;X.t0=A.t;X.h0=A.hs;fb('alert');toast(`Série ${X.sets.length+1}`,1200);draw(true);return}
+ if(A.t-X.t0<2){toast('Série trop courte',900);return}
+ X.sets.push({n:X.part,rep:Math.round(X.rep),kg:S.strKg||20,t:A.t-X.t0,d:0,hr:avgHR(X.t0,X.h0||0)});X.rest=true;X.al=false;X.r0=A.t;doLap('man',true);fb('alert');push(SetEdit(X.sets[X.sets.length-1],X.sets.length))}
+function SetEdit(x,n){const v=List(`Série ${n}`,()=>[{t:'Valider',st:true,c:'#30d158',go:()=>pop()},NM('Répétitions',{get:()=>x.rep,set:y=>x.rep=y,min:0,max:200}),NM('Poids',{get:()=>x.kg,set:y=>{x.kg=y;S.strKg=y},min:0,max:300,fast:5,unit:'kg'})]);
+ v.enter=()=>{v.t=setInterval(()=>{if(cur()===v&&Date.now()-lastIn>5000){clearInterval(v.t);pop()}},500)};v.leave=()=>clearInterval(v.t);v.back=()=>pop();return v}
+function strHTML(){const X=A.str,l=X.sets[X.sets.length-1];if(X.rest)return smV(50,'Repos','#30d158')+bigV(78,70,fT(A.t-X.r0))+kvV(158,[['Série '+X.sets.length,`${l.rep} × ${l.kg} kg`],['FC',Math.round(A.hr),'#ff453a']])+smV(222,'Retour : série suivante','#8e8e93').replace('18px','15px');
+ return smV(50,`Série ${X.sets.length+1} · ${esc(X.part)}`,'#bf5af2')+bigV(76,78,Math.floor(X.rep))+smV(154,'répétitions')+kvV(182,[['Temps',fT(A.t-X.t0)],['FC',Math.round(A.hr),'#ff453a']])}
+/* Piscine : Retour termine la série (repos) puis repart ; un arrêt est détecté comme un repos. */
+function poolEnd(){const P=A.pool,t=A.t-P.t0,d=A.dist-P.d0;if(t<2){toast('Série trop courte',900);return}
+ P.sets.push({n:P.drill?'Éducatifs':`Série ${P.sets.length+1}`,t,d,hr:avgHR(P.t0,P.h0||0)});P.rest=true;P.auto=false;P.r0=A.t;A.page=0;A.hp=-1;doLap('man',true);fb('alert')}
+function poolGo(){const P=A.pool;P.rest=P.auto=false;P.t0=A.t;P.d0=A.dist;P.h0=A.hs;A.page=0;A.lap={t0:A.t,d0:A.dist,h:0,p:0};fb('alert');toast('Reprise',900)}
+function poolNext(){const P=A.pool;if(P.rest){poolGo();return}
+ if(P.drill){push(Picker('Distance des éducatifs',{get:()=>100,set:x=>{A.dist+=x;poolEnd()},min:0,max:2000,step:25,unit:'m'}));return}poolEnd()}
+function poolHTML(){const P=A.pool,l=P.sets[P.sets.length-1];if(!P.rest)return smV(60,'Éducatifs','#ffd60a')+bigV(92,70,fT(A.t-P.t0))+kvV(178,[['Total',dTxt(A.dist,A.m)],['FC',Math.round(A.hr),'#ff453a']])+smV(230,'Retour : fin de série','#8e8e93').replace('18px','15px');
+ return smV(46,'Repos','#40a9ff')+bigV(74,66,fT(A.t-P.r0))+kvV(148,[[l.n,dTxt(l.d,A.m)],['Temps',fT(l.t)],['Allure',avgTxt(l.t,l.d,A.m),'#40a9ff'],['FC',Math.round(A.hr),'#ff453a']])}
+const poolLen=()=>A.s.pool||25;
+/* Ski et snowboard : descentes et remontées détectées automatiquement (ou avec Retour). */
+function skiFlip(){const K=A.ski,t=A.t-K.t0;if(t<2)return;K.runs.push({n:K.down?`Descente ${K.nD}`:`Remontée ${K.nU}`,t,d:A.dist-K.d0,hr:avgHR(K.t0,K.h0),x:`${K.down?'−':'+'}${fE(Math.abs(K.alt-K.v0))} ${uE()}`});
+ K.down=!K.down;if(K.down)K.nD++;else K.nU++;K.t0=A.t;K.d0=A.dist;K.v0=K.alt;K.h0=A.hs;doLap('ski',true);fb('alert');toast(K.down?`Descente ${K.nD}`:`Remontée ${K.nU}`,1400)}
+function skiHTML(){const K=A.ski,c=K.down?'#111':'#fff',g=K.down?'#555':'#aeaeb2';
+ return`<div class="${K.down?'skd':''}" style="position:absolute;inset:0;background:${K.down?'#f4f4f6':'#000'}"></div>`+smV(48,K.down?`Descente ${K.nD}`:`Remontée ${K.nU}`,K.down?'#0a62c4':'#64d2ff')+bigV(74,74,fS(A.spd),c)+smV(150,uS(),g)
+  +`<div class="kvs" style="top:178px;left:62px;right:62px;font-size:18px"><span style="color:${g}">Dénivelé</span><b style="color:${c}">${fE(Math.abs(K.alt-K.v0))} ${uE()}</b><span style="color:${g}">Temps</span><b style="color:${c}">${fT(A.t-K.t0)}</b><span style="color:${g}">FC</span><b style="color:#e0362c">${Math.round(A.hr)}</b></div>`}
+function ropeHTML(){const R=A.rope;return smV(50,'Sauts','#bf5af2')+bigV(76,72,thou(R.j))+smV(150,`${Math.round(R.v)} sauts/min`)+kvV(178,[['Vitesse max',Math.round(R.max)],['Sauts continus',Math.floor(R.c)],['Arrêts',R.stops]])}
+/* Fitness hybride */
+function hyItems(L){const h=hyOf();L.push(CH('Mode',[['race','Course'],['train','Entraînement'],['test','Test']],()=>h.mode||'race',x=>h.mode=x));
+ if((h.mode||'race')==='race'){L.push(CH('Format',[['solo','Individuel'],['duo','Duo'],['relay','Relais']],()=>h.fmt,x=>h.fmt=x));
+  if(h.fmt==='relay')L.push(LINK('Stations',()=>List('Stations',()=>HST.map(([n],i)=>TG(n,()=>h.st[i],x=>{if(!x&&h.st.filter(Boolean).length<2){toast('Une station au minimum');return}h.st[i]=x}))),null,null,`${h.st.filter(Boolean).length} sur 8`));
+  L.push(CH('Transitions',[['a','Automatiques'],['m','Manuelles','Avec Retour']],()=>h.auto?'a':'m',x=>h.auto=x==='a'))}
+ if(h.mode==='train'){L.push(CH('Repos',[['cont','Continu','Sans repos'],['fix','Fixe'],['man','Manuel','Avec Retour']],()=>h.rest,x=>h.rest=x));if(h.rest==='fix')L.push(NM('Durée du repos',{get:()=>h.rv,set:x=>h.rv=x,min:10,max:600,step:10,fast:3,fmt:fT}))}}
+const HyMode=()=>List('Fitness hybride',()=>[['race','Course','8 stations et 8 × 1 km'],['train','Entraînement','Étapes libres'],['test','Test','6 épreuves fixes']].map(([k,n,d])=>({t:n,v:d,go:()=>{hyOf().mode=k;save();pop()}})));
+function hyNext(man){const H=A.hy,h=hyOf();if(H.fin)return;const e=H.ev[H.i],t=A.t-H.t0,d=A.dist-H.d0;if(man&&t<2)return;const bk={i:H.i,t0:H.t0,d0:H.d0,h0:H.h0,n:H.n,len:H.ev.length};
+ H.done.push({n:e.n,t,d,hr:avgHR(H.t0,H.h0),x:e.run?avgTxt(t,d,MODE.run):'',tr:!!e.rest});
+ if(h.mode==='train'){if(e.rest||h.rest==='cont')H.ev.push({n:`Événement ${++H.n}`});else H.ev.push({n:'Repos',rest:1,w:h.rest==='fix'?h.rv:0})}
+ H.i++;H.t0=A.t;H.d0=A.dist;H.h0=A.hs;doLap('hy',true);
+ if(H.i>=H.ev.length){H.fin=true;pauseA();fireA('#30d158','check','Parcours terminé',fT(A.t),'Terminez avec la molette');return}
+ const q=H.ev[H.i];fireA(q.rest?'#30d158':q.run?'#ff6a3d':'#bf5af2',q.rest?'pause':q.run?'run':'gym',q.n,'',man?'Retour : étape précédente':'');
+ if(man)OV.key=k=>{if(k==='back'){H.done.pop();H.ev.length=bk.len;Object.assign(H,{i:bk.i,t0:bk.t0,d0:bk.d0,h0:bk.h0,n:bk.n});toast('Étape annulée',1200)}closeOv()}}
+function hyHTML(){const H=A.hy;if(H.fin)return smV(80,'Parcours terminé','#30d158')+bigV(116,64,fT(A.t));const e=H.ev[H.i],nx=H.ev[H.i+1];
+ return smV(46,esc(e.n),e.rest?'#30d158':e.run?'#ff6a3d':'#bf5af2')+bigV(72,66,fT(A.t-H.t0))+kvV(146,[e.run?['Allure',`${A.spd>.3?fP(A.pace):'--:--'} ${uP()}`,'#40a9ff']:['Étape',hyOf().mode==='train'?String(H.i+1):`${H.i+1} / ${H.ev.length}`],['FC',Math.round(A.hr),'#ff453a'],['Total',fT(A.t)]])+smV(236,nx?`Suivant : ${esc(nx.n)}`:'Retour : étape suivante','#8e8e93').replace('18px','15px')}
+/* Page principale du mode, affichée avant les pages de données. */
+const modePage=()=>A.str?strHTML:A.ski?skiHTML:A.rope?ropeHTML:A.hy?hyHTML:A.pool&&(A.pool.rest||A.pool.drill)?poolHTML:null;
+const modeLap=()=>{if(A.str)strNext();else if(A.pool)poolNext();else if(A.ski)skiFlip();else if(A.hy)hyNext(true);else return false;draw(true);return true};
+/* Étapes déjà enregistrées d'une activité : séries, descentes, stations. */
+function stepsOf(a){const keep=A;A=a;let L=null;
+ if(a.str){L=a.str.sets.map(x=>({...x,x:`${x.rep} × ${x.kg} kg`}));if(!a.str.rest&&a.t-a.str.t0>2)L.push({n:a.str.part,t:a.t-a.str.t0,d:0,hr:a.hr,x:`${Math.round(a.str.rep)} × ${S.strKg||20} kg`})}
+ else if(a.pool){L=a.pool.sets.slice();if(!a.pool.rest&&a.t-a.pool.t0>2)L.push({n:a.pool.drill?'Éducatifs':`Série ${L.length+1}`,t:a.t-a.pool.t0,d:a.dist-a.pool.d0,hr:avgHR(a.pool.t0,a.pool.h0||0)});L=L.map(x=>({...x,x:avgTxt(x.t,x.d,a.m)}))}
+ else if(a.ski){const K=a.ski;L=K.runs.slice();if(a.t-K.t0>2)L.push({n:K.down?`Descente ${K.nD}`:`Remontée ${K.nU}`,t:a.t-K.t0,d:a.dist-K.d0,hr:avgHR(K.t0,K.h0),x:`${K.down?'−':'+'}${fE(Math.abs(K.alt-K.v0))} ${uE()}`})}
+ else if(a.hy){const H=a.hy;L=H.done.slice();if(!H.fin&&a.t-H.t0>2)L.push({n:H.ev[H.i].n,t:a.t-H.t0,d:a.dist-H.d0,hr:avgHR(H.t0,H.h0),x:''})}
+ A=keep;return L}
+/* Assemble les sports d'un triathlon ou d'un multisport en une seule activité pour l'historique. */
+function seqMerge(){const all=A.tri.segs.concat(A),sum=k=>all.reduce((a,x)=>a+x[k],0);
+ return{m:A.tri.m,label:A.tri.m.n,o:{},t:sum('t'),dist:sum('dist'),hs:sum('hs'),hm:Math.max(...all.map(x=>x.hm)),gain:sum('gain'),kcal:sum('kcal'),trimp:sum('trimp'),cs:0,ps:0,pins:sum('pins'),nA:sum('nA'),hr:A.hr,z:A.z.map((_,i)=>all.reduce((a,x)=>a+x.z[i],0)),laps:[],
+  segs:all.map(x=>x.trans?{n:`Transition ${x.trans.n}`,t:x.t,d:0,hr:x.t?x.hs/x.t:x.hr,x:'',tr:true}:{n:sName(x.m.id),m:x.m.id,t:x.t,d:x.dist,hr:x.t?x.hs/x.t:x.hr,x:avgTxt(x.t,x.dist,x.m)})}}
+
+/* --- Menus de pause --- */
+function LapsV(){return List('Tours',()=>{const st=stepsOf(A);if(st&&st.length)return st.map(x=>({t:`${x.n} · ${fT(x.t)}`,v:[x.d>5?dTxt(x.d,A.m):'',x.x,`${Math.round(x.hr)} bpm`].filter(Boolean).join(' · '),go:()=>pop()}));
+ const L=A.laps.slice(),l=A.lap,t=A.t-l.t0;if(t>2)L.push({t,d:A.dist-l.d0,hr:l.h/t});return L.length?L.map((x,i)=>({t:`${i+1} · ${fT(x.t)}`,v:`${x.d>5?dTxt(x.d,A.m)+' · '+avgTxt(x.t,x.d,A.m)+' · ':''}${Math.round(x.hr)} bpm`,go:()=>pop()})):[{t:'Aucun tour',go:()=>pop()}]})}
+function DetailsV(){return Info('Détails',kvV(62,[['Temps',fT(A.t)],['Distance',dTxt(A.dist,A.m)],['Moyenne',avgTxt(A.t,A.dist,A.m),'#40a9ff'],['FC moy.',A.t?Math.round(A.hs/A.t):'--','#ff453a'],['FC max',Math.round(A.hm)||'--','#ff453a'],['Calories',`${Math.round(A.kcal)} kcal`],['Charge',Math.round(liveTL())]].concat(A.tri?[['Total',fT(seqSum('t'))]]:[])))}
+const phTxt=p=>p.t==='time'?fT(p.v):p.t==='dist'?`${fD(p.v)} ${uD()}`:p.t==='reps'?`${p.v} sauts`:'Libre';
+const phName=p=>p.n+(p.r?` ${p.r}`:'');
+function jumpPh(i){const I=A.iv;doLap('iv',true);I.i=i;I.done=false;I.late=false;I.t0=A.t;I.d0=A.dist;I.j0=A.rope?A.rope.j:0;if(A.paused)resume();else popTo(2);toast(phName(I.ph[i]),1400)}
+function ViewWk(){const I=A.iv,a=Math.max(0,Math.min(I.i,I.ph.length-1)-10);return List('Entraînement',()=>I.ph.slice(a,a+30).map((p,j)=>({t:phName(p),v:phTxt(p)+(a+j===I.i&&!I.done?' · en cours':''),go:()=>jumpPh(a+j)})),{sel:I.i-a})}
+const canLater=()=>!A.tri&&['run','walk','bike','trail','hike'].includes(A.m.id);
+const laterIt=()=>({t:'Reprendre plus tard',go:()=>{if(OV)closeOv();susp=A;A=null;stack=[FACE];draw(true);toast('Activité mise de côté',1500);refreshPanel()}});
+const wkIt=()=>({t:'Voir l\'entraînement',v:'Changer d\'étape',go:()=>push(ViewWk())});
+const laneTxt=s=>`Couloir ${s.lane} · ${s.trk||400} m`;
+const PINS=['Repère vocal','Eau','Ravitaillement','Toilettes','Point de vue','Danger'];
+function PinV(){return List('Repères',()=>PINS.map((p,i)=>({t:p,ic:i?'pin':'mic',c:i?'#ff9f0a':'#5e5ce6',go:()=>{A.pins++;pop();toast(i?`Repère : ${p}`:'Repère vocal enregistré',1400,'pin')}})))}
+
+/* --- Itinéraires : altitude du parcours et alertes de côte --- */
+/* Profil remis à l'échelle pour que le dénivelé cumulé soit celui annoncé par l'itinéraire. */
+const profOf=R=>{if(!R.pf){const up=R.prof.reduce((a,x,i,P)=>a+(i?Math.max(0,x-P[i-1]):0),0)||1,k=R.g/up;R.pf=R.prof.map(x=>R.prof[0]+(x-R.prof[0])*k)}return R.pf};
+const profAt=(R,d)=>{const P=profOf(R),n=P.length-1,x=((d%R.d)+R.d)%R.d/R.d*n,i=Math.min(n-1,Math.floor(x));return P[i]+(P[i+1]-P[i])*(x-i)};
+function hills(R){if(R.hl)return R.hl;const P=profOf(R),st=R.d/(P.length-1),L=[];
+ for(const up of[1,-1]){let i=0;while(i<P.length-1){if((P[i+1]-P[i])*up<=0){i++;continue}let j=i+1,top=j;while(j<P.length-1&&(P[top]-P[j])*up<4){j++;if((P[j]-P[top])*up>0)top=j}
+  const g=(P[top]-P[i])*up,len=(top-i)*st;if(g>=6)L.push({d:i*st,len,g,up,p:g/len});i=Math.max(top,i+1)}}
+ return R.hl=L}
+const routeD=()=>A.dist-(A.rd0||0);
+function checkHills(){const n=A.s.nav;if(!A.route||n.hill===false)return;const R=A.route,d=routeD()%R.d,min=A.m.k==='trail'?.03:.02;
+ const h=hills(R).find(x=>x.p>=min&&d>=x.d&&d<x.d+Math.min(200,x.len));if(!h){return}const k=Math.floor(routeD()/R.d)+':'+h.d+h.up;if(A.hk===k)return;A.hk=k;
+ fireA(h.up>0?'#ff9f0a':'#40a9ff',h.up>0?'up':'down',h.up>0?'Montée':'Descente',`${fD(h.len)} ${uD()}`,`${h.up>0?'D+':'D−'} ${fE(h.g)} ${uE()} · pente ${dec(h.p*100,1)} %`)}
+function followRoute(i){const s=A.s;s.nav.route=i;A.route=ROUTES[i];A.rd0=A.dist;A.rA=A.alt;A.x=A.y=0;A.trk=[[0,0]];A.bts=false;save();home();push(ActView());A.hp=hPages().indexOf('map');draw(true);toast('Itinéraire chargé',1200,'route')}
+
+/* --- Code d'accès, mode avion, alerte de mouvement, commandes vocales --- */
+let worn=true;
+function PinPad(title,done,lock){const v={k:'',s:0,bad:0,noSleep:!lock};const D=['1','2','3','4','5','6','7','8','9','⌫','0'];
+ const add=i=>{v.s=i;const d=D[i];if(d==='⌫')v.k=v.k.slice(0,-1);else if(v.k.length<4)v.k+=d;draw(true);if(v.k.length===4){const c=v.k;setTimeout(()=>{if(v.k!==c)return;v.k='';if(done(c)===false){v.bad++;fb('alert');toast(v.bad>4?'Réinitialisez la montre depuis l\'app':'Code incorrect',1600,'lock');draw(true)}},220)}};
+ v.render=()=>`<div class="v"><div class="ttl">${esc(title)}</div><div class="cen" style="top:50px;display:flex;justify-content:center;gap:14px">${[0,1,2,3].map(i=>`<i style="width:14px;height:14px;border-radius:50%;border:2px solid #aeaeb2;background:${i<v.k.length?'#fff':'none'}"></i>`).join('')}</div>${D.map((d,i)=>{const r=Math.floor(i/3),c=i%3;return`<div data-i="${i}" class="pd${i===v.s?' on':''}" style="left:${78+c*72}px;top:${100+r*48}px">${d}</div>`}).join('')}</div>`;
+ v.rot=d=>{v.s=((v.s+d)%D.length+D.length)%D.length;draw(true)};v.press=()=>add(v.s);v.tap=add;
+ if(lock){v.back=()=>{if(v.k){v.k=v.k.slice(0,-1);draw(true)}};v.act=v.actLong=v.backLong=v.long=()=>{}}
+ return v}
+function newPin(){push(PinPad('Nouveau code',a=>{pop();push(PinPad('Confirmer le code',b=>{pop();if(a!==b){toast('Codes différents',1600);return}S.set.pin=a;save();toast('Code activé',1300,'lock')}))}))}
+function PassV(){return S.set.pin?List('Code d\'accès',()=>[TG('Verrouillage en activité',()=>S.set.pinAct!==false,x=>S.set.pinAct=x),{t:'Modifier le code',go:newPin},{t:'Désactiver',go:()=>{S.set.pin='';save();pop();toast('Code désactivé')}}]):List('Code d\'accès',()=>[{t:'Créer un code',v:'4 chiffres',go:()=>{pop();newPin()}}])}
+function pinLock(){if(!S.set.pin||(inAct()&&S.set.pinAct===false)||cur().isLock)return;if(OV)closeOv();const v=PinPad('Code d\'accès',c=>{if(c!==S.set.pin)return false;const i=stack.indexOf(v);if(i>=0)stack.splice(i,1);draw(true);toast('Déverrouillé',900,'check')},true);v.isLock=true;push(v)}
+function setAir(x){const s=S.set;if(x)s.airP={phone:s.phone,wifi:s.wifi};s.air=x;s.phone=x?false:s.airP?s.airP.phone:true;s.wifi=x?false:s.airP?s.airP.wifi:true;refreshPanel(true)}
+const noAir=f=>()=>S.set.air?Info('Mode avion',`<div class="cen sm" style="top:112px;padding:0 50px;font-size:18px">Indisponible : le mode avion coupe le Bluetooth et le Wi-Fi.</div>`):f();
+function moveAlert(){if(S.set.move===false||S.set.mode!=='daily'||inAct()||NAP||ringing){ptoast('Alerte de mouvement non affichée dans cet état');return}
+ fb('alert');const soft=S.daily.steps>=10000;alertOv('#30d158','walk',soft?'Belle journée active':'C\'est l\'heure de bouger','',soft?'Une petite marche pour finir ?':'50 min sans bouger : marchez un peu',6000)}
+const VOC=[['Start a run',()=>push(Pre(MODE.run))],['Open Hike',()=>push(Pre(MODE.hike))],['Start a timer for ten minutes',()=>{TM[0].d=600;TMR={i:0,end:Date.now()+600000,paused:0};push(TimerRun())}],['Set an alarm for 8pm',()=>{if(S.alarms.length<10)S.alarms.push({h:20,m:0,rep:'Une fois',on:true});save();push(Alarms())}],
+ ['Turn on flashlight',()=>{const t=Torch();push(t);t.press()}],['Find My Phone',()=>push(FindPh())],['Check Sleep',()=>push(Pages([()=>WR.sleep()]))],['Check the weather',()=>push(Pages([()=>WR.wx()]))]];
+const VOCA=[['Navigate Back to Start',()=>backStart()],['Leave a Voice Pin',()=>{A.pins++;toast('Repère vocal enregistré',1400,'pin')}],['Turn on flashlight',VOC[4][1]]];
+function backStart(){A.bts=true;home();push(ActView());A.hp=hPages().indexOf('map');draw(true);toast('Retour au départ',1400,'route')}
+function sayVoice(t){if(!OV||!OV.voice){ptoast('Maintenez d\'abord le bouton Action de la montre');return}const L=inAct()?VOCA:VOC,c=L.find(x=>x[0]===t);closeOv();if(!c||(inAct()&&A.trans)){toast('Commande non reconnue',1400);return}if(!inAct())home();c[1]()}
+const vocHTML=()=>(inAct()?VOCA:VOC).map(([t])=>`<button class="btn" type="button" data-voc="${esc(t)}">« ${esc(t)} »</button>`).join('');
+function WkSet(o,L,m){L.push(LINK('Voir',()=>List(o.label||'Entraînement',()=>buildIv(o.iv).map(p=>({t:phName(p),v:phTxt(p),go:()=>pop()})))),TG('Passage auto',()=>S.wkAuto!==false,x=>S.wkAuto=x),TG('Pause finale',()=>!!S.wkEnd,x=>S.wkEnd=x));
+ const K=m.c==='bike'?['bike','gravel','ibike']:['run','track','trail','indoor'];L.push(CH('Mode',K.map(id=>[id,MODE[id].n]),()=>m.id,x=>o.nx=x,null,null,()=>{const x=o.nx;o.nx=null;if(x&&x!==m.id){pop();push(Pre(MODE[x],o))}}))}
+const POOLS=[[25,'25 m'],[50,'50 m'],[33.3,'33,3 m'],[22.86,'25 yd'],[30.48,'33,3 yd']];
+const poolCH=s=>CH('Longueur du bassin',POOLS.concat([['c','Personnalisée']]),()=>POOLS.some(p=>p[0]===s.pool)?s.pool:'c',x=>{if(x==='c')s.pool0=1;else s.pool=x},null,null,()=>{if(s.pool0){delete s.pool0;push(Picker('Longueur du bassin',{get:()=>Math.round(s.pool),set:x=>s.pool=x,min:15,max:150,unit:'m'}))}});
+const trkCH=s=>CH('Longueur de piste',[[200,'200 m'],[300,'300 m'],[400,'400 m']],()=>s.trk||400,x=>s.trk=x);
+/* Pression : unité et source choisies dans les réglages du baromètre. */
+const prV=x=>Math.round((x+(S.set.pSrc==='st'?-13:0))*(S.set.pU==='mmHg'?.750062:1)),prU=()=>S.set.pU==='mmHg'?'mmHg':'hPa';
+const BaroSet=()=>List('Baromètre',()=>[CH('Source des données',[['sea','Niveau de la mer'],['st','Pression locale']],()=>S.set.pSrc||'sea',x=>S.set.pSrc=x),CH('Plage affichée',[[6,'6 h'],[12,'12 h'],[18,'18 h'],[24,'24 h']],()=>S.set.pR||6,x=>S.set.pR=x),CH('Unité',[['hPa','hPa'],['mmHg','mmHg']],prU,x=>S.set.pU=x),TG('Alerte tempête',()=>S.set.storm,x=>S.set.storm=x)]);
 
 /* ===== Écrans d'activité ===== */
 function fv(k){const L=A.lap,lt=A.t-L.t0,ld=A.dist-L.d0,nd=!A.m.gps&&A.m.k==='gym',cu=A.m.k==='bike'?'tr/min':'ppm';
  switch(k){
- case'time':return[fT(A.t)];case'tot':return[fT(A.tt)];case'tod':return[hm(now())];
- case'dist':return nd?['--']:[fD(A.dist),uD()];
- case'pace':return[A.spd>.3?fP(A.pace):'--:--',uP()];
- case'apace':return[A.dist>20?fP(A.t/A.dist*1000):'--:--',uP()];
- case'lpace':return[ld>15?fP(lt/ld*1000):'--:--',uP()];
+ case'time':return[fT(A.t)];case'tot':return[fT(seqSum('tt'))];case'tod':return[hm(now())];
+ case'gct':return[runLike(A.m)&&A.cad?String(Math.round(232+(A.pace-320)*.18)):'--','ms'];case'vosc':return[runLike(A.m)&&A.cad?dec(8.4+(A.pace-320)*.004,1):'--','cm'];case'vrat':return[runLike(A.m)&&A.cad?dec((8.4+(A.pace-320)*.004)/Math.max(.4,A.spd*60/A.cad),1):'--','%'];
+ case'torq':return[lt&&L.p&&A.cad&&A.m.k==='bike'?dec(L.p/lt/(A.cad*Math.PI/30),1):'--','N·m'];case'grade':return[dec(A.grade*100,1),'%'];case'temp':return[fC(23)];
+ case'len':return[A.pool?String(Math.floor(A.dist/poolLen())):'--'];case'strk':return[A.pool?String(Math.round(A.pool.st)):'--'];case'swolf':return[A.pool&&A.dist>=poolLen()?String(Math.round(poolLen()*(A.t/A.dist)+A.pool.st/A.dist*poolLen())):'--'];case'jump':return[A.rope?thou(A.rope.j):'--'];
+ case'dist':case'ldist':if(isSw(A.m))return dTxt(k==='dist'?A.dist:ld,A.m).replace(/ (m|yd)$/,'|$1').split('|');return k==='ldist'?[fD(ld),uD()]:nd?['--']:[fD(A.dist),uD()];
+ case'pace':if(isSw(A.m))return[A.spd>.3?swP(A.pace):'--:--',swU()];return[A.spd>.3?fP(A.pace):'--:--',uP()];
+ case'apace':if(isSw(A.m))return[A.dist>20?swP(A.t/A.dist*1000):'--:--',swU()];return[A.dist>20?fP(A.t/A.dist*1000):'--:--',uP()];
+ case'lpace':if(isSw(A.m))return[ld>15?swP(lt/ld*1000):'--:--',swU()];return[ld>15?fP(lt/ld*1000):'--:--',uP()];
  case'llpace':return[A.lastLap&&A.lastLap.d>5?fP(A.lastLap.t/A.lastLap.d*1000):'--:--',uP()];
  case'effp':return[A.spd>.3?fP(A.pace*(1-clamp(A.grade,-.1,.1)*3.3)):'--:--',uP()];
  case'spd':return[fS(A.spd),uS()];case'aspd':return[fS(A.t?A.dist/A.t:0),uS()];
@@ -1118,7 +1345,7 @@ function fv(k){const L=A.lap,lt=A.t-L.t0,ld=A.dist-L.d0,nd=!A.m.gps&&A.m.k==='gy
  case'stride':return[A.cad?dec(A.spd*60/A.cad,2):'--','m'];
  case'pwr':case'p3':return[A.pw?String(Math.round(A.pw)):'--','W'];case'apwr':return[A.t&&A.ps?String(Math.round(A.ps/A.t)):'--','W'];case'lpwr':return[lt&&L.p?String(Math.round(L.p/lt)):'--','W'];
  case'gain':return[fE(A.gain),uE()];case'loss':return[fE(A.loss),uE()];case'alt':return[fE(A.alt),uE()];
- case'laps':return[String(A.laps.length+1)];case'ltime':return[fT(lt)];case'ldist':return[fD(ld),uD()];
+ case'laps':return[String(A.laps.length+1)];case'ltime':return[fT(lt)];
  case'kcal':return[String(Math.round(A.kcal)),'kcal'];case'tl':return[String(Math.round(liveTL()))];case'ate':return[dec(liveTE(),1)];
  case'bat':return[Math.round(S.bat)+'%'];case'steps':return[thou(A.steps)]}
  return['--']}
@@ -1127,11 +1354,11 @@ function fld(k,c,txt){const F=FIELDS[k]||FIELDS.time,col=FCOL[F[2]],[x,y,w,fs]=c
  return`<div class="df" style="left:${x*3-Wd/2}px;top:${(y*3-H/2).toFixed(0)}px;width:${Wd}px"><div class="l" style="color:${txt?'#8e8e93':col}">${txt?esc(F[0]):svg(F[1])}</div><div class="n" style="font-size:${f.toFixed(0)}px;color:${zc}">${esc(val)}${u?`<small>${esc(u)}</small>`:''}</div></div>`}
 function dpHTML(p){const L=LAYOUT[p.l]||LAYOUT[4],txt=S.set.labels==='text'||Date.now()-A.lbl<5000;return L.map((c,i)=>fld(p.f[i]||'time',c,txt)).join('')}
 function ivHTML(){const I=A.iv;if(I.done)return`<div class="cen" style="top:96px"><div class="mid" style="color:#5e5ce6">Terminé</div><div class="sm">Entraînement terminé</div></div><div class="cen" style="top:170px"><span class="mid">${fT(A.t)}</span></div>`;
- const p=I.ph[I.i],pr=p.t==='time'?A.t-I.t0:A.dist-I.d0,rem=p.t==='open'?null:Math.max(0,p.v-pr),f=p.t==='open'?0:pr/p.v,c=p.k==='rest'?'#30d158':p.k==='run'?'#ff6a3d':'#5e5ce6';
- return`<svg class="fs" viewBox="0 0 300 300" style="position:absolute;inset:0">${ring(140,6,f,c)}</svg><div class="cen" style="top:62px;font-size:20px;color:${c};font-weight:600">${p.n}${p.r?` ${p.r}/${I.c.rep||'∞'}`:''}</div><div class="cen" style="top:86px;font-size:62px;font-weight:600;font-variant-numeric:tabular-nums">${rem==null?fT(A.t-I.t0):p.t==='time'?fT(rem):fD(rem)}</div><div class="cen sm" style="top:154px">${rem==null?'Retour/Tour : étape suivante':p.t==='time'?'restant':uD()+' restants'}</div><div class="cen" style="top:184px;display:flex;justify-content:center;gap:24px;font-size:32px;font-weight:600"><span style="color:#40a9ff">${A.spd>.3?fP(A.pace):'--:--'}</span><span style="color:#ff453a">${Math.round(A.hr)}</span></div><div class="cen sm" style="top:226px">${fD(A.dist)} ${uD()} · ${fT(A.t)}</div>`}
+ const p=I.ph[I.i],pr=p.t==='time'?A.t-I.t0:p.t==='reps'?A.rope.j-I.j0:A.dist-I.d0,rem=p.t==='open'?null:Math.max(0,p.v-pr),f=p.t==='open'?0:pr/p.v,c=p.k==='rest'?'#30d158':p.k==='run'?'#ff6a3d':'#5e5ce6';
+ return`<svg class="fs" viewBox="0 0 300 300" style="position:absolute;inset:0">${ring(140,6,f,c)}</svg><div class="cen" style="top:62px;font-size:20px;color:${c};font-weight:600">${p.n}${p.r?` ${p.r}/${I.c.rep||'∞'}`:''}</div><div class="cen" style="top:86px;font-size:62px;font-weight:600;font-variant-numeric:tabular-nums">${rem==null?fT(A.t-I.t0):p.t==='time'?fT(rem):p.t==='reps'?Math.ceil(rem):fD(rem)}</div><div class="cen sm" style="top:154px">${rem==null?'Retour/Tour : étape suivante':p.t==='time'?'restant':p.t==='reps'?'sauts restants':uD()+' restants'}</div><div class="cen" style="top:184px;display:flex;justify-content:center;gap:24px;font-size:32px;font-weight:600"><span style="color:#40a9ff">${A.rope?Math.round(A.rope.v)+'/min':A.spd<=.3?'--':A.m.c==='bike'?fS(A.spd):fP(A.pace)}</span><span style="color:#ff453a">${Math.round(A.hr)}</span></div><div class="cen sm" style="top:226px">${A.rope?thou(A.rope.j)+' sauts':fD(A.dist)+' '+uD()} · ${fT(A.t)}</div>`}
 function tgHTML(){const t=A.s.target;
- if(t.type==='pacer'){const diff=A.t-A.dist*t.pace/1000,c=diff>0?'#ff9f0a':'#30d158';return`<div class="cen" style="top:48px;font-size:18px;color:#aeaeb2">Meneur d'allure · ${fP(t.pace)} ${uP()}</div><div class="cen" style="top:82px;font-size:64px;font-weight:600;color:${c}">${diff>0?'+':'−'}${fT(Math.abs(diff))}</div><div class="cen" style="top:150px;font-size:20px;color:${c}">${diff>0?'en retard':'en avance'}</div><div class="cen" style="top:188px;display:flex;justify-content:center;gap:20px;font-size:28px;font-weight:600"><span style="color:#40a9ff">${A.spd>.3?fP(A.pace):'--:--'}</span><span>${fD(A.dist)}</span></div>`}
- if(t.type==='dist'){const f=A.dist/(t.dist*1000),rem=Math.max(0,t.dist*1000-A.dist),eta=A.dist>50?A.t/A.dist*t.dist*1000:0;return`<svg class="fs" viewBox="0 0 300 300" style="position:absolute;inset:0">${ring(140,6,f,'#40a9ff')}</svg><div class="cen" style="top:52px;font-size:18px;color:#aeaeb2">Objectif ${t.dist} km</div><div class="cen" style="top:82px;font-size:62px;font-weight:600">${fD(rem)}</div><div class="cen sm" style="top:150px">${uD()} restants</div><div class="cen" style="top:186px;font-size:24px">Arrivée estimée <b>${eta?fT(eta):'--'}</b></div>`}
+ if(t.type==='pacer'){const diff=A.t-A.dist*t.pace/1000,c=diff>0?'#ff9f0a':'#30d158';return`<div class="cen" style="top:48px;font-size:18px;color:#aeaeb2">Meneur d'allure · ${fP(t.pace)} ${uP()}</div><div class="cen" style="top:82px;font-size:64px;font-weight:600;color:${c}">${diff>0?'+':'−'}${fT(Math.abs(diff))}</div><div class="cen" style="top:150px;font-size:20px;color:${c}">${diff>0?'en retard':'en avance'}</div><div class="cen" style="top:188px;display:flex;justify-content:center;gap:20px;font-size:28px;font-weight:600"><span style="color:#40a9ff">${A.spd>.3?fP(A.pace):'--:--'}</span><span>${fD(A.dist)}</span></div>${t.pd?`<div class="cen sm" style="top:228px">${fD(Math.max(0,t.pd*1000-A.dist))} ${uD()} restants</div>`:''}`}
+ if(t.type==='dist'){const f=A.dist/(t.dist*1000),rem=Math.max(0,t.dist*1000-A.dist),eta=A.dist>50?A.t/A.dist*t.dist*1000:0;return`<svg class="fs" viewBox="0 0 300 300" style="position:absolute;inset:0">${ring(140,6,f,'#40a9ff')}</svg><div class="cen" style="top:52px;font-size:18px;color:#aeaeb2">Objectif ${dec(t.dist,t.dist%1?1:0)} km</div><div class="cen" style="top:82px;font-size:62px;font-weight:600">${fD(rem)}</div><div class="cen sm" style="top:150px">${uD()} restants</div><div class="cen" style="top:186px;font-size:24px">Arrivée estimée <b>${eta?fT(eta):'--'}</b></div>`}
  const rem=Math.max(0,t.time-A.t);return`<svg class="fs" viewBox="0 0 300 300" style="position:absolute;inset:0">${ring(140,6,A.t/t.time,'#40a9ff')}</svg><div class="cen" style="top:52px;font-size:18px;color:#aeaeb2">Objectif ${fT(t.time)}</div><div class="cen" style="top:82px;font-size:62px;font-weight:600">${fT(rem)}</div><div class="cen sm" style="top:150px">restant</div><div class="cen" style="top:186px;font-size:24px">Distance projetée <b>${A.t>30?fD(A.dist/A.t*t.time):'--'} ${uD()}</b></div>`}
 function mapHTML(){const pts=A.trk.concat([[A.x,A.y]]);let all=pts;if(A.route)all=pts.concat(A.route.pts);
  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys),250);
@@ -1147,49 +1374,61 @@ function mediaHTML(){return`<div class="cen" style="top:58px;font-size:15px;colo
 function cmpHTML(){const hd=Math.round(((90-A.hd*57.3)%360+360)%360);let t='';for(let i=0;i<72;i++){const a=i*5-hd,big=i%6===0,[x0,y0]=pt(150,150,big?118:126,a),[x1,y1]=pt(150,150,134,a);t+=`<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${i===0?'#ff453a':big?'#fff':'#555'}" stroke-width="${big?3:1.5}"/>`}
  return`<svg class="fs" viewBox="0 0 300 300" style="position:absolute;inset:0">${t}<path d="M150 18l9 16h-18z" fill="${S.set.theme}"/></svg><div class="cen" style="top:110px"><div class="mid" style="font-size:52px">${hd}°</div><div class="sm">${['N','NE','E','SE','S','SO','O','NO'][Math.round(hd/45)%8]}</div></div><div class="cen" style="top:190px;font-size:20px">${fD(A.dist)} ${uD()}</div>`}
 function actHTML(){const top=`<div class="atop">${hm(now())}${A.m.gps?`<span style="color:#30d158">${svg('sat')}</span>`:''}${S.set.ohr?`<span style="color:#ff453a">${svg('heart')}</span>`:''}${A.route?`<span style="color:#30d158">${svg('route')}</span>`:''}</div>${A.paused?'<div class="pz">En pause</div>':A.ap?'<div class="pz">Pause auto</div>':''}`;
+ if(A.trans)return`<div class="v">${transHTML()}${top}</div>`;
  if(A.hp>=0){const H=hPages(),k=H[A.hp];if(k)return`<div class="v">${k==='map'?mapHTML():k==='media'?mediaHTML():cmpHTML()}${top}<div class="dots" style="flex-direction:row;top:auto;bottom:16px;right:auto;left:50%;translate:-50% 0">${['d'].concat(H).map((_,i)=>`<i class="${i===A.hp+1?'on':''}" style="${i===A.hp+1?'width:12px;height:5px':''}"></i>`).join('')}</div></div>`;A.hp=-1}
- const P=dPages();A.page=clamp(A.page,0,P.length-1);const p=P[A.page];const body=p.k==='iv'?ivHTML():p.k==='tg'?tgHTML():dpHTML(p.p);
+ const P=dPages();A.page=clamp(A.page,0,P.length-1);const p=P[A.page];const body=p.k==='mode'?modePage()():p.k==='iv'?ivHTML():p.k==='tg'?tgHTML():dpHTML(p.p);
  return`<div class="v">${body}${top}${P.length>1?`<div class="dots">${P.map((_,i)=>`<i class="${i===A.page?'on':''}"></i>`).join('')}</div>`:''}</div>`}
 function ActView(){const v={act:true};
  v.render=actHTML;v.patch=sc=>{sc.innerHTML=actHTML()};
- v.rot=d=>{if(A.hp>=0){const k=hPages()[A.hp];if(k==='map'){A.mapZ=clamp(A.mapZ*(d<0?1.5:1/1.5),.3,8);draw();return}if(k==='media'){MED.vol=clamp(MED.vol-d*5,0,100);draw();return}A.hp=-1;draw();return}
+ v.rot=d=>{if(A.trans)return;if(A.hp>=0){const k=hPages()[A.hp];if(k==='map'){A.mapZ=clamp(A.mapZ*(d<0?1.5:1/1.5),.3,8);draw();return}if(k==='media'){MED.vol=clamp(MED.vol-d*5,0,100);draw();return}A.hp=-1;draw();return}
   const n=dPages().length;A.page=((A.page+d)%n+n)%n;A.lbl=Date.now();draw()};
- v.press=()=>{if(A.paused){resume();return}if(S.set.dial==='opts'){push(PauseOpts());return}pauseA()};
- v.back=()=>{if(A.paused){toast('Activité en pause',1000);return}shortcut(A.s.sc.back)};
- v.act=()=>shortcut(A.s.sc.act);
+ v.press=()=>{if(A.trans){nextSport();return}if(A.paused){resume();return}if(A.tri&&seqNext(A.tri)>=0){push(SeqMenu());return}if(S.set.dial==='opts'){push(PauseOpts());return}pauseA()};
+ v.back=()=>{if(A.trans){prevSport();return}if(A.paused){toast('Activité en pause',1000);return}shortcut(A.s.sc.back)};
+ v.act=()=>{if(!A.trans)shortcut(A.s.sc.act)};
  v.backLong=()=>push(Toolbox());v.actLong=()=>voice();
  return v}
-function shortcut(k){if(k==='lap'){if(A.iv&&!A.iv.done)nextPh();else doLap('man')}
- else if(k==='pin'){A.pins++;toast('Repère ajouté',1200,'pin');fb('key')}
+function shortcut(k){if(k==='lap'){if(A.iv&&!A.iv.done)nextPh(true);else if(!modeLap())doLap('man')}
+ else if(k==='pin')push(PinV())
  else if(k==='view'){const H=hPages();if(!H.length){toast('Aucune page horizontale',1200);return}A.hp=A.hp+1>=H.length?-1:A.hp+1;A.lbl=Date.now();draw()}}
 function pauseA(){A.paused=true;fb('alert');push(PauseV())}
 function resume(){A.paused=false;popTo(2);fb('alert');toast('Reprise',900)}
-const pHead=()=>`<div class="bk" style="height:104px"></div><div class="cen" style="top:30px;z-index:5"><div class="blink" style="font-size:18px;font-weight:600;color:#ffd60a">En pause</div><div style="font-size:20px;margin-top:2px">${fT(A.t)} · ${fD(A.dist)} ${uD()}</div></div>`;
-function PauseV(){const later=['run','walk','bike','trail','hike'].includes(A.m.id);
- const v=List('',()=>{const L=[{t:'Reprendre',st:true,c:'#30d158',go:resume},{t:'Terminer',v:'Maintenir la molette',st:true,c:'#ff453a',go:()=>toast('Maintenez la molette 3 s',1400)}];
-  if(later)L.push({t:'Reprendre plus tard',go:()=>{if(OV)closeOv();susp=A;A=null;stack=[FACE];draw(true);toast('Activité mise de côté',1500);refreshPanel()}});L.push({t:'Pages de données',go:()=>pop()});return L},{head:pHead,cy:172});
- v.holdMs=()=>v.sel===1?3000:0;v.long=()=>{if(v.sel===1)finish()};v.back=()=>pop();v.backLong=()=>push(Toolbox());return v}
-function PauseOpts(){const v=List('',()=>[{t:'Pause',st:true,c:'#ffd60a',go:()=>{pop();pauseA()}},{t:'Terminer',v:'Maintenir la molette',st:true,c:'#ff453a',go:()=>toast('Maintenez la molette 3 s',1400)},{t:'Pages de données',go:()=>pop()}]);
- v.holdMs=()=>v.sel===1?3000:0;v.long=()=>{if(v.sel===1){A.paused=true;finish()}};return v}
+const pHead=()=>`<div class="bk" style="height:104px"></div><div class="cen" style="top:30px;z-index:5"><div class="blink" style="font-size:18px;font-weight:600;color:#ffd60a">En pause</div><div style="font-size:20px;margin-top:2px">${fT(A.t)} · ${dTxt(A.dist,A.m)}</div></div>`;
+function PauseV(){
+ const v=List('',()=>{const L=[{t:'Reprendre',st:true,c:'#30d158',go:resume},{t:'Terminer',v:'Maintenir la molette',h:1,st:true,c:'#ff453a',go:()=>toast('Maintenez la molette 3 s',1400)}];
+  if(A.iv)L.push(wkIt());
+  if(A.m.lane)L.push({t:laneTxt(A.s),v:'Changer de couloir',go:()=>push(List('Couloir',()=>[1,2,3,4,5,6,7,8].map(n=>({t:`Couloir ${n}`,ck:A.s.lane===n,go:()=>{A.s.lane=n;save();pop()}})),{sel:A.s.lane-1}))});
+  if(A.str)L.push({t:'Zone suivante',v:A.str.part,go:()=>push(PartSel())});
+  if(A.pool)L.push(CH('Mode',[['n','Natation'],['d','Éducatifs']],()=>A.pool.drill?'d':'n',x=>{const P=A.pool,on=x==='d';if(on===P.drill)return;if(!P.rest&&!P.drill&&A.t-P.t0>2)poolEnd();P.drill=on;P.rest=P.auto=false;P.t0=A.t;P.d0=A.dist;P.h0=A.hs}));
+  L.push({t:'Détails',go:()=>push(DetailsV())},{t:'Tours',go:()=>push(LapsV())});
+  if(canLater())L.push(laterIt());L.push({t:'Pages de données',go:()=>pop()});return L},{head:pHead,cy:172});
+ const hold=()=>!!(v.get()[v.sel]||{}).h;v.holdMs=()=>hold()?3000:0;v.long=()=>{if(hold())finish()};v.back=()=>pop();v.backLong=()=>push(Toolbox());return v}
+function PauseOpts(){return List('',()=>{const L=[{t:'Pause',st:true,c:'#ffd60a',go:()=>{pop();pauseA()}},{t:'Tours',go:()=>push(LapsV())}];if(A.iv)L.push(wkIt());
+ if(!A.iv&&(!A.tri||seqNext(A.tri)<0))L.push({t:'Changer d\'activité',v:'Enregistré en Multisport',go:()=>push(ChangeAct())});if(canLater())L.push(laterIt());L.push({t:'Pages de données',go:()=>pop()});return L})}
 const FOC=['Facile','Base','Tempo','Seuil','VO2 max','Anaérobie'];
-function finish(){const t=Math.max(1,A.t),tl=Math.round(liveTL()),L=A.lap,lt=A.t-L.t0,ld=A.dist-L.d0;const laps=A.laps.slice();if(lt>5)laps.push({t:lt,d:ld,hr:L.h/lt});
- const zi=A.z.indexOf(Math.max(...A.z));
- const H={id:S.nid++,m:A.m.id,n:A.label,ts:Date.now(),dist:Math.round(A.dist),t:Math.round(A.t),ahr:Math.round(A.hs/t),mhr:Math.round(A.hm),gain:Math.round(A.gain),cad:Math.round(A.cs/t),pwr:Math.round(A.ps/t),kcal:Math.round(A.kcal),tl,ate:+teA(tl).toFixed(1),ane:+teN(A.z).toFixed(1),focus:FOC[zi],rec:Math.round(tl/4.2),z:A.z.map(Math.round),laps:laps.map(l=>({t:Math.round(l.t),d:Math.round(l.d),hr:Math.round(l.hr)})),pins:A.pins,al:A.nA,test:!!A.o.test};
+function finish(){const R=A.tri?seqMerge():A,st=A.tri?R.segs:stepsOf(A),rope=A.rope,pool=A.pool;const t=Math.max(1,R.t),tl=Math.round(R.trimp),L=A.lap,lt=A.t-L.t0,ld=A.dist-L.d0;const laps=R.laps.slice();if(lt>5&&!st)laps.push({t:lt,d:ld,hr:L.h/lt});if(st)laps.length=0;
+ const zi=R.z.indexOf(Math.max(...R.z));
+ const H={id:S.nid++,m:R.m.id,n:R.label,ts:Date.now(),dist:Math.round(R.dist),t:Math.round(R.t),ahr:Math.round(R.hs/t),mhr:Math.round(R.hm),gain:Math.round(R.gain),cad:Math.round(R.cs/t),pwr:Math.round(R.ps/t),kcal:Math.round(R.kcal),tl,ate:+teA(tl).toFixed(1),ane:+teN(R.z).toFixed(1),focus:FOC[zi],rec:Math.round(tl/4.2),z:R.z.map(Math.round),laps:laps.map(l=>({t:Math.round(l.t),d:Math.round(l.d),hr:Math.round(l.hr)})),pins:R.pins,al:R.nA,test:!!R.o.test};
+ if(st&&st.length)H.segs=st.map(x=>({...x,t:Math.round(x.t),d:Math.round(x.d),hr:Math.round(x.hr)}));
+ if(S.set.ohr&&R.hr>100){H.hrr=Math.round((R.hr-S.user.rest)*.36);H.ehr=Math.round(R.hr);H.hrT=Date.now()}
+ if(rope)H.xt=[['Sauts',thou(rope.j)],['Vitesse max',`${Math.round(rope.max)}/min`],['Sauts continus max',Math.floor(rope.best)],['Arrêts',rope.stops]];
+ if(pool&&R.dist)H.xt=[['Longueurs',Math.floor(R.dist/poolLen())],['Mouvements',Math.round(pool.st)]];
+ const nmx=(MODE[H.m]||{}).c==='run'&&H.mhr>S.user.max?H.mhr:0;
  A.done=true;A=null;S.hist.unshift(H);
  const M=S.met;M.tl7[6]+=tl;M.imp=Math.round(tl7()/7);M.base=Math.round(M.base+(tl-M.base)/42);M.rec=Math.max(3,Math.round(M.rec-tl*.45));M.recH=Math.min(96,M.recH+H.rec);
  if(MODE[H.m].c==='run'&&H.dist>1000){const ap=H.t/H.dist*1000;M.perf=clamp(Math.round(100+(330-ap)/9+(152-H.ahr)/6),80,120);M.rf=+(M.rf+(M.perf-100)*.02).toFixed(1);if(H.test){M.vo2=Math.round(M.vo2+(M.perf-100)*.1);toast('Forme de course mise à jour',1600)}
   S.pr.forEach(p=>{const km={'1 km':1,'5 km':5,'10 km':10,'Semi-marathon':21.0975,'Marathon':42.195}[p[0]];if(H.dist>=km*1000){const est=Math.round(H.t*km*1000/H.dist);if(!p[1]||est<p[1]){p[1]=est;H.pr=(H.pr||[]).concat(p[0])}}})}
- save();if(OV)closeOv();stack=[FACE];push(Saving(H));refreshPanel(true)}
-function Saving(H){const v={};v.render=()=>`<div class="v pk"><div class="spin"></div><div style="font-size:20px;margin-top:14px">Enregistrement…</div></div>`;
- v.enter=()=>{v.t=setTimeout(()=>{stack=[FACE];push(Summary(H));fb('alert')},1500)};v.press=v.back=v.rot=()=>{};return v}
+ save();if(OV)closeOv();stack=[FACE];push(Saving(H,nmx));refreshPanel(true)}
+function Saving(H,nmx){const v={};v.render=()=>`<div class="v pk"><div class="spin"></div><div style="font-size:20px;margin-top:14px">Enregistrement…</div></div>`;
+ v.enter=()=>{v.t=setTimeout(()=>{stack=[FACE];push(Summary(H));if(nmx)push(Confirm('FC maximale',`Nouvelle FC maximale : ${nmx} bpm. Mettre à jour le profil ?`,'Mettre à jour',()=>{S.user.max=nmx;save();refreshPanel();toast('Profil mis à jour',1300,'check')}));fb('alert')},1500)};v.press=v.back=v.rot=()=>{};return v}
 function Summary(H,hist){const m=MODE[H.m],tc=S.set.theme,run=m.c==='run',tot=H.z.reduce((a,b)=>a+b,0)||1,tlLab=H.tl<S.met.base*.8?'Faible':H.tl<S.met.base*1.6?'Moyenne':'Élevée';
  const pages=[
- ()=>`<div class="cen" style="top:30px;display:flex;justify-content:center"><span style="width:34px;height:34px;border-radius:50%;background:${CC_[m.c]};display:grid;place-items:center"><span style="width:20px;height:20px">${svg(m.ic)}</span></span></div><div class="cen" style="top:70px;font-size:18px;color:#aeaeb2;padding:0 50px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(H.n)} · ${dstr(new Date(H.ts))}</div><div class="cen" style="top:96px">${H.dist?`<span class="big" style="font-size:66px">${fD(H.dist)}</span><span class="sm"> ${uD()}</span>`:`<span class="big">${fT(H.t)}</span>`}</div><div class="kvs" style="top:176px;left:52px;right:52px;font-size:18px"><span>Temps</span><b>${fT(H.t)}</b>${H.dist?run?`<span>Allure moy.</span><b style="color:#40a9ff">${fP(H.t/H.dist*1000)} ${uP()}</b>`:`<span>Vitesse moy.</span><b style="color:#40a9ff">${fS(H.dist/H.t)} ${uS()}</b>`:''}<span>FC moy.</span><b style="color:#ff453a">${H.ahr} bpm</b></div>${H.pr&&H.pr.length?`<div class="cen" style="top:248px;font-size:16px;color:#ffd60a">Record : ${esc(H.pr.join(', '))}</div>`:''}`,
+ ()=>`<div class="cen" style="top:30px;display:flex;justify-content:center"><span style="width:34px;height:34px;border-radius:50%;background:${CC_[m.c]};display:grid;place-items:center"><span style="width:20px;height:20px">${svg(m.ic)}</span></span></div><div class="cen" style="top:70px;font-size:18px;color:#aeaeb2;padding:0 50px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(H.n)} · ${dstr(new Date(H.ts))}</div><div class="cen" style="top:96px">${H.dist?`<span class="big" style="font-size:66px">${dTxt(H.dist,m).replace(/ \D+$/,'')}</span><span class="sm"> ${isSw(m)?swU().slice(4):uD()}</span>`:`<span class="big">${fT(H.t)}</span>`}</div><div class="kvs" style="top:176px;left:52px;right:52px;font-size:18px"><span>Temps</span><b>${fT(H.t)}</b>${H.dist?run?`<span>Allure moy.</span><b style="color:#40a9ff">${fP(H.t/H.dist*1000)} ${uP()}</b>`:SEQ_DEF[H.m]&&H.segs?`<span>Transitions</span><b style="color:#ffd60a">${fT(H.segs.reduce((a,x)=>a+(x.tr?x.t:0),0))}</b>`:isSw(m)?`<span>Allure moy.</span><b style="color:#40a9ff">${avgTxt(H.t,H.dist,m)}</b>`:`<span>Vitesse moy.</span><b style="color:#40a9ff">${fS(H.dist/H.t)} ${uS()}</b>`:''}<span>FC moy.</span><b style="color:#ff453a">${H.ahr} bpm</b></div>${H.pr&&H.pr.length?`<div class="cen" style="top:248px;font-size:16px;color:#ffd60a">Record : ${esc(H.pr.join(', '))}</div>`:''}`,
  ()=>`<div class="ttl">Fréquence cardiaque</div><div class="cen" style="top:52px;display:flex;justify-content:center;gap:26px"><div><div class="mid" style="color:#ff453a">${H.ahr}</div><div class="sm">moy.</div></div><div><div class="mid">${H.mhr}</div><div class="sm">max</div></div></div><div style="position:absolute;left:52px;right:52px;top:118px;display:grid;gap:4px">${H.z.map((s,i)=>`<div style="display:grid;grid-template-columns:22px 1fr 44px;gap:6px;align-items:center;font-size:15px;line-height:1.15"><span style="color:${ZC[i]}">Z${i+1}</span><div class="hb"><i style="width:${s/tot*100}%;background:${ZC[i]}"></i></div><span style="text-align:right;color:#aeaeb2">${fT(s)}</span></div>`).join('')}</div>`,
  ()=>`<div class="ttl">Effet de l'entraînement</div><div class="cen" style="top:52px"><div class="sm">Charge d'entraînement</div><div class="big" style="color:${tc};font-size:54px">${H.tl}</div><div style="font-size:18px">${tlLab}</div></div><div class="kvs" style="top:170px;left:48px;right:48px;font-size:16px;gap:4px"><span>Aérobie</span><b>${dec(H.ate,1)} · ${TEL(H.ate)}</b><span>Anaérobie</span><b>${dec(H.ane,1)} · ${TEL(H.ane)}</b><span>Objectif</span><b>${H.focus}</b></div>`,
  ()=>{const r=Math.round(S.met.rec),[l,c]=recLab(r);return`<div class="ttl">Récupération</div><svg class="fs" viewBox="0 0 300 300" style="position:absolute;inset:0">${ring(137,8,r/100,c,220,500)}</svg><div class="cen" style="top:84px"><div class="big">${H.rec} h</div><div class="sm">jusqu'à récupération complète</div><div style="font-size:19px;color:${c};margin-top:6px">${r} % · ${l}</div></div>`},
- ()=>`<div class="ttl">Tours</div>${H.laps.length?`<div style="position:absolute;left:50px;right:50px;top:62px;display:grid;grid-template-columns:22px 1fr 1fr auto;gap:5px 8px;font-size:17px;font-variant-numeric:tabular-nums"><span class="sm">#</span><span class="sm">Temps</span><span class="sm">${run?'Allure':'Dist.'}</span><span class="sm">FC</span>${H.laps.slice(0,7).map((l,i)=>`<span style="color:#8e8e93">${i+1}</span><b>${fT(l.t)}</b><b style="color:#40a9ff">${run&&l.d>5?fP(l.t/l.d*1000):l.d?fD(l.d):'--'}</b><b style="color:#ff453a">${l.hr}</b>`).join('')}</div>${H.laps.length>7?`<div class="cen sm" style="top:252px">+ ${H.laps.length-7} tours dans l'app</div>`:''}`:'<div class="cen sm" style="top:130px">Aucun tour</div>'}`,
- ()=>`<div class="ttl">Détails</div><div class="kvs" style="top:66px;left:54px;right:54px;font-size:17px;gap:5px">${H.cad?`<span>Cadence moy.</span><b>${H.cad} ${m.k==='bike'?'tr/min':'ppm'}</b>`:''}${H.pwr?`<span>Puissance moy.</span><b>${H.pwr} W</b>`:''}<span>Dénivelé +</span><b>${fE(H.gain)} ${uE()}</b><span>Calories</span><b>${H.kcal} kcal</b><span>Repères</span><b>${H.pins||0}</b><span>Alertes reçues</span><b>${H.al||0}</b></div>`]
+ ...(H.segs?Array.from({length:Math.ceil(H.segs.length/5)},(_,p)=>()=>`<div class="ttl">${SEQ_DEF[H.m]?'Sports':m.k==='ski'?'Descentes':'Étapes'}</div><div style="position:absolute;left:44px;right:44px;top:50px;display:grid;gap:3px">${H.segs.slice(p*5,p*5+5).map(x=>`<div style="height:${x.tr&&!x.x?24:40}px;line-height:1.1;font-size:18px"><div style="display:flex;justify-content:space-between;gap:8px;font-weight:600;color:${x.tr?'#aeaeb2':'#fff'}"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.n)}</span><span style="font-variant-numeric:tabular-nums">${fT(x.t)}</span></div><div style="display:flex;justify-content:space-between;font-size:15px;color:#aeaeb2"><span>${x.d>5?dTxt(x.d,x.m?MODE[x.m]:m):''}</span><span style="color:#40a9ff">${esc(x.x||'')}</span></div></div>`).join('')}</div>`):[()=>`<div class="ttl">Tours</div>${H.laps.length?`<div style="position:absolute;left:50px;right:50px;top:62px;display:grid;grid-template-columns:22px 1fr 1fr auto;gap:5px 8px;font-size:17px;font-variant-numeric:tabular-nums"><span class="sm">#</span><span class="sm">Temps</span><span class="sm">${run?'Allure':'Dist.'}</span><span class="sm">FC</span>${H.laps.slice(0,7).map((l,i)=>`<span style="color:#8e8e93">${i+1}</span><b>${fT(l.t)}</b><b style="color:#40a9ff">${run&&l.d>5?fP(l.t/l.d*1000):l.d?fD(l.d):'--'}</b><b style="color:#ff453a">${l.hr}</b>`).join('')}</div>${H.laps.length>7?`<div class="cen sm" style="top:252px">+ ${H.laps.length-7} tours dans l'app</div>`:''}`:'<div class="cen sm" style="top:130px">Aucun tour</div>'}`]),
+ ...(H.hrr?[()=>{const el=H.hrT?(Date.now()-H.hrT)/1000*S.sim.spd:999,ok=el>=120,hr=Math.round(H.ehr-H.hrr*Math.min(1,1.05*(1-Math.exp(-el/42))));return`<div class="ttl">Récup. cardiaque</div>`+(ok?bigV(88,64,`−${H.hrr}`,'#30d158')+smV(154,'bpm en 2 minutes')+smV(186,`${H.ehr} → ${H.ehr-H.hrr} bpm`,'#fff'):bigV(88,64,fT(120-el))+smV(154,'Mesure en cours')+smV(186,`${hr} bpm`,'#ff453a'))}]:[]),
+ ()=>`<div class="ttl">Détails</div><div class="kvs" style="top:66px;left:54px;right:54px;font-size:17px;gap:5px">${(H.xt||[]).map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('')}${H.cad?`<span>Cadence moy.</span><b>${H.cad} ${m.k==='bike'?'tr/min':'ppm'}</b>`:''}${H.pwr?`<span>Puissance moy.</span><b>${H.pwr} W</b>`:''}<span>Dénivelé +</span><b>${fE(H.gain)} ${uE()}</b><span>Calories</span><b>${H.kcal} kcal</b><span>Repères</span><b>${H.pins||0}</b><span>Alertes reçues</span><b>${H.al||0}</b></div>`]
  if(!hist)pages.push(()=>`<div class="ttl">Note d'entraînement</div><div class="cen" style="top:76px;color:#5e5ce6"><span style="display:inline-block;width:40px;height:40px">${svg('mic')}</span></div><div class="cen" style="top:130px;padding:0 50px;font-size:18px">${H.note?'Note vocale enregistrée':'Maintenez Action pour enregistrer une note vocale'}</div><div class="cen sm" style="top:210px">Appuyez pour terminer</div>`);
  const exit=()=>{if(hist)pop();else home()};
  return Pages(pages,{press:function(){if(this.i<pages.length-1){this.an='su';this.i++;draw(true);this.an=''}else exit()},ext:v=>({back:exit,actLong:()=>{if(hist)return;showOv({cls:'al',st:'--c:#5e5ce6',html:`<div class="rg"></div><div class="ai blink">${svg('mic')}</div><div class="at">Enregistrement…</div><div class="as">Note vocale simulée</div>`,ms:2200,onClose:()=>{H.note=1;save();toast('Note enregistrée',1200,'check')}})}})})}
@@ -1294,8 +1533,12 @@ function renderSim(){const s=S.sim;$('#p-sim').innerHTML=`
 <div class="row"><label for="sBat">Batterie</label><input type="range" id="sBat" min="1" max="100" value="${Math.round(S.bat)}"><output id="oBat">${Math.round(S.bat)} %</output></div>
 <div class="row"><label for="sVo2">VO2 max</label><input type="number" id="sVo2" min="30" max="85" value="${S.met.vo2}"></div>
 <div class="row"><button class="btn" id="bWake">Lever le poignet</button><button class="btn" id="bNotif">Recevoir une notification</button><button class="btn" id="bHour">Avancer d'une heure</button></div>
+<div class="row"><button class="btn" id="bMove">Simuler 50 min sans bouger</button><label for="sWorn">Montre au poignet</label><input type="checkbox" id="sWorn" ${worn?'checked':''}></div>
 <div class="row"><label for="sPhone">Téléphone connecté</label><input type="checkbox" id="sPhone" ${S.set.phone?'checked':''}></div>
 <div class="row"><label>Boîtier</label>${seg('sCase',[['0','Noir'],['1','Blanc']],S.set.white?1:0)}</div>
+<h2>Commandes vocales</h2>
+<p class="note">Maintenez le bouton Action de la montre, puis choisissez une phrase (la PACE 4 ne comprend que l'anglais).</p>
+<div class="row" id="vocs" style="flex-wrap:wrap">${vocHTML()}</div>
 <h2>Réinitialiser</h2>
 <p class="note">Remet la montre, les réglages, l'historique et les données fictives dans leur état initial.</p>
 <div class="row"><button class="btn dng" id="bReset">Réinitialiser la simulation</button></div>`;
@@ -1304,7 +1547,7 @@ function renderSim(){const s=S.sim;$('#p-sim').innerHTML=`
   if(b.dataset.hr){const x=+b.dataset.hr;S.sim.hrMode='man';S.sim.hr=Math.abs(x)===10?clamp(Math.round((inAct()?A.hr:S.sim.hr)+x),60,205):x;if(x===156)S.sim.hr=Math.max(160,(MS('run').al.hr.max||155)+8);if(x===140)S.sim.hr=Math.min(138,(MS('run').al.hr.min||145)-8);syncSim();save();return}
   const g=b.closest('.seg');if(g){const v=b.dataset.v;if(g.id==='sHrM')S.sim.hrMode=v;if(g.id==='sSpd')S.sim.spd=+v;if(g.id==='sCase'){S.set.white=v==='1';applyScr()}g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));save();return}
   if(b.id==='bWake'){if(S.set.mode==='sleep'){ptoast('Mode sommeil : le geste ne rallume pas l\'écran');return}if(!S.set.gest){ptoast('Rétroéclairage par geste désactivé');return}lastIn=Date.now();wake()}
-  if(b.id==='bNotif')notifyIn();
+  if(b.id==='bNotif')notifyIn();if(b.id==='bMove')moveAlert();if(b.dataset.voc)sayVoice(b.dataset.voc);
   if(b.id==='bHour'){S.tOff+=3600e3;S.met.recH=Math.max(0,S.met.recH-1);S.met.rec=Math.min(100,Math.round(S.met.rec+(100-S.met.rec)/Math.max(2,S.met.recH+1)));if(!inAct())S.daily.steps+=300+Math.floor(Math.random()*300);S.bat=Math.max(1,S.bat-.25);save();draw(true);ptoast('Heure de la montre : '+hm(now()))}
   if(b.id==='bReset'){if(b.dataset.c){factory();ptoast('Simulation réinitialisée')}else{b.dataset.c=1;b.textContent='Confirmer la réinitialisation';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Réinitialiser la simulation'}},4000)}}});
  $('#sHr').addEventListener('input',e=>{S.sim.hr=+e.target.value;S.sim.hrMode='man';syncSim();save()});
@@ -1312,12 +1555,16 @@ function renderSim(){const s=S.sim;$('#p-sim').innerHTML=`
  $('#sStill').addEventListener('change',e=>{S.sim.still=e.target.checked;save()});
  $('#sBat').addEventListener('input',e=>{S.bat=+e.target.value;$('#oBat').textContent=S.bat+' %';save();draw()});
  $('#sVo2').addEventListener('change',e=>{S.met.vo2=clamp(+e.target.value||54,30,85);e.target.value=S.met.vo2;save();draw()});
- $('#sPhone').addEventListener('change',e=>{S.set.phone=e.target.checked;save();draw()})}
+ $('#sWorn').addEventListener('change',e=>{worn=e.target.checked;if(!worn){if(S.set.pin){pinLock();ptoast('Montre retirée : le code est demandé (après 1 min sur la vraie montre)')}else ptoast('Aucun code : Système › Plus de réglages › Code d\'accès')}});
+ $('#sPhone').addEventListener('change',e=>{if(S.set.air){e.target.checked=false;ptoast('Mode avion activé sur la montre');return}S.set.phone=e.target.checked;save();draw()})}
 function syncSim(){$('#sHr').value=S.sim.hr;$('#oHr').textContent=S.sim.hr+' bpm';$('#sHrM').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===S.sim.hrMode)))}
+function liveTip(){let t='';if(A.trans)t=`Appui molette : démarrer ${sName(A.tri.seq[A.trans.to])}. Retour : revenir au sport précédent.`;else if(A.tri&&seqNext(A.tri)>=0)t=`Pour passer à ${sName(A.tri.seq[seqNext(A.tri)])} : appui molette, puis Transition.`;else if(A.tri)t='Dernier sport : appui molette, Terminer, puis maintenir la molette 3 s.';
+ else if(A.str)t='Retour : terminer la série, puis lancer la suivante.';else if(A.pool)t='Retour : terminer la série (repos), puis repartir.';else if(A.ski)t='Descentes et remontées détectées automatiquement ; Retour pour changer à la main.';else if(A.hy)t='Retour : passer à l\'étape suivante.';
+ return t?`<p class="note" style="margin-bottom:0">${esc(t)}</p>`:''}
 function live(){const e=$('#live');if(!e||$('#p-sim').hidden)return;const a=MS('run').al.hr;
  if(!inAct()){e.innerHTML=`<div class="kv"><span>État</span><b>${susp?'Activité mise de côté':'Aucune activité'}</b><span>Alerte FC (Course)</span><b>${a.on?`${a.min}–${a.max} bpm`:OFF}</b><span>FC au poignet</span><b>${Math.round(dHR)} bpm</b></div><p class="note" style="margin-bottom:0">Pour courir : appui molette sur le cadran, choisissez Course, puis Démarrer.</p>`;return}
  const al=A.s.al.hr,out=al.on&&(A.hr>al.max||A.hr<al.min);
- e.innerHTML=`<div class="kv"><span>État</span><b>${A.paused?'En pause':A.ap?'Pause auto':'En cours'} · ${esc(A.label)}</b><span>Temps</span><b>${fT(A.t)}</b><span>Distance</span><b>${fD(A.dist)} ${uD()}</b><span>Allure</span><b>${A.spd>.3?fP(A.pace):'--:--'} ${uP()}</b><span>FC</span><b style="color:${out?'#ff6b5e':'inherit'}">${Math.round(A.hr)} bpm${al.on?` (plage ${al.min}–${al.max})`:''}</b></div>${LOG.length?`<h3>Dernières alertes</h3><div class="note" style="margin:0">${LOG.map(esc).join('<br>')}</div>`:''}`}
+ e.innerHTML=`<div class="kv"><span>État</span><b>${A.paused?'En pause':A.ap?'Pause auto':'En cours'} · ${esc(A.label)}</b><span>Temps</span><b>${fT(A.t)}</b>${A.tri?`<span>Total</span><b>${fT(seqSum('t'))}</b>`:''}<span>Distance</span><b>${dTxt(A.dist,A.m)}</b><span>Allure</span><b>${isSw(A.m)?`${A.spd>.3?swP(A.pace):'--:--'} ${swU()}`:`${A.spd>.3?fP(A.pace):'--:--'} ${uP()}`}</b><span>FC</span><b style="color:${out?'#ff6b5e':'inherit'}">${Math.round(A.hr)} bpm${al.on?` (plage ${al.min}–${al.max})`:''}</b></div>${liveTip()}${LOG.length?`<h3>Dernières alertes</h3><div class="note" style="margin:0">${LOG.map(esc).join('<br>')}</div>`:''}`}
 
 /* ===== Panneau : application compagnon ===== */
 let aSub='pages',aMode='run',aPg=0;
@@ -1327,8 +1574,8 @@ function renderApp(){const subs=[['pages','Pages de données'],['prof','Profil']
  if(aSub==='pages'){const s=MS(aMode),pg=s.pages;aPg=clamp(aPg,0,pg.length-1);const p=pg[aPg];
   h+=`<p class="note">Sur la PACE 4, les pages de données se modifient dans l'app COROS : Profil › PACE 4 › Paramètres d'activité › mode › Modifier les données. Jusqu'à 6 pages par mode ; les changements sont synchronisés aussitôt avec la montre simulée.</p>
   <div class="row"><label for="aMode">Mode d'activité</label><select id="aMode">${MODES.map(m=>`<option value="${m.id}" ${m.id===aMode?'selected':''}>${esc(m.n)}</option>`).join('')}</select></div>
-  <div class="pages" role="group" aria-label="Pages">${pg.map((x,i)=>`<button type="button" class="pv" data-pg="${i}" aria-pressed="${i===aPg}">Page ${i+1}<br>${x.l} champ${x.l>1?'s':''}</button>`).join('')}${pg.length<6?`<button type="button" class="pv add" data-pg="add" aria-label="Ajouter une page">+</button>`:''}</div>
-  <div class="card"><div class="row"><label>Disposition</label>${seg('aLay',[1,2,3,4,5,6].map(n=>[n,n]),p.l)}</div>
+  ${SEQ_DEF[aMode]?`<p class="note"><b>${esc(MODE[aMode].n)}</b> affiche les pages de chaque sport : modifiez-les dans ${seqOf(MODE[aMode]).map(sName).filter((x,i,a)=>a.indexOf(x)===i).join(', ')}.</p>`:''}<div class="pages" role="group" aria-label="Pages"${SEQ_DEF[aMode]?' hidden':''}>${pg.map((x,i)=>`<button type="button" class="pv" data-pg="${i}" aria-pressed="${i===aPg}">Page ${i+1}<br>${x.l} champ${x.l>1?'s':''}</button>`).join('')}${pg.length<6?`<button type="button" class="pv add" data-pg="add" aria-label="Ajouter une page">+</button>`:''}</div>
+  <div class="card"${SEQ_DEF[aMode]?' hidden':''}><div class="row"><label>Disposition</label>${seg('aLay',[1,2,3,4,5,6].map(n=>[n,n]),p.l)}</div>
   ${Array.from({length:p.l},(_,i)=>`<div class="fl"><label for="f${i}">Champ ${i+1}</label><select id="f${i}" data-f="${i}">${FOPT.map(k=>`<option value="${k}" ${p.f[i]===k?'selected':''}>${esc(FIELDS[k][0])}</option>`).join('')}</select></div>`).join('')}
   <div class="row"><button class="btn" data-mv="-1" ${aPg?'':'disabled'}>Déplacer à gauche</button><button class="btn" data-mv="1" ${aPg<pg.length-1?'':'disabled'}>Déplacer à droite</button><button class="btn dng" data-del="1" ${pg.length>1?'':'disabled'}>Supprimer</button></div>
   <div class="row"><button class="btn" data-rst="1">Pages par défaut</button></div></div>`}
@@ -1348,7 +1595,7 @@ function renderApp(){const subs=[['pages','Pages de données'],['prof','Profil']
  if(aSub==='perso'){h+=`<h2>Widgets quotidiens</h2><p class="note">Ordre et affichage des widgets visibles en tournant la molette depuis le cadran.</p><ul class="lst2">${S.wid.map((w,i)=>`<li><input type="checkbox" data-w="${w}" ${S.widOn[w]?'checked':''} aria-label="${esc(WN[w])}"><span>${esc(WN[w])}</span><button type="button" data-wu="${i}" aria-label="Monter" ${i?'':'disabled'}>▲</button><button type="button" data-wd="${i}" aria-label="Descendre" ${i<S.wid.length-1?'':'disabled'}>▼</button></li>`).join('')}</ul>
   <h2>Cadran</h2><div class="row"><label for="pFace">Cadran actif</label><select id="pFace">${FACES.map((f,i)=>`<option value="${i}" ${i===S.set.face?'selected':''}>${f[0]}</option>`).join('')}</select></div><div class="row"><label for="pTh">Couleur du thème</label><select id="pTh">${THEMES.map(t=>`<option value="${t[0]}" ${t[0]===S.set.theme?'selected':''}>${t[1]}</option>`).join('')}</select></div>
   <h2>Modes d'activité affichés</h2>${Object.keys(CATN).map(c=>`<h3>${CATN[c]}</h3><ul class="lst2">${MODES.filter(m=>m.c===c).map(m=>`<li><input type="checkbox" data-vis="${m.id}" ${S.vis.includes(m.id)?'checked':''} aria-label="${esc(m.n)}"><span>${esc(m.n)} <span class="note">· ${esc(m.en)}</span></span></li>`).join('')}</ul>`).join('')}`}
- if(aSub==='hist'){h+=S.hist.length?S.hist.map(x=>{const m=MODE[x.m],run=m.c==='run';return`<details class="card"><summary style="cursor:pointer;min-height:32px"><b>${esc(x.n)}</b> · ${dstr(new Date(x.ts))} · ${x.dist?fD(x.dist)+' '+uD():fT(x.t)}</summary><div class="kv" style="margin-top:8px"><span>Temps</span><b>${fT(x.t)}</b>${x.dist&&run?`<span>Allure moyenne</span><b>${fP(x.t/x.dist*1000)} ${uP()}</b>`:''}<span>FC moyenne / max</span><b>${x.ahr} / ${x.mhr} bpm</b><span>Charge d'entraînement</span><b>${x.tl}</b><span>Effet aérobie / anaérobie</span><b>${dec(x.ate,1)} / ${dec(x.ane,1)}</b><span>Objectif</span><b>${x.focus}</b><span>Récupération</span><b>${x.rec} h</b>${x.gain?`<span>Dénivelé +</span><b>${fE(x.gain)} ${uE()}</b>`:''}</div>${x.laps.length?`<div class="scroll"><table class="t" style="margin-top:8px"><thead><tr><th>Tour</th><th>Temps</th><th>Distance</th><th>FC</th></tr></thead><tbody>${x.laps.map((l,i)=>`<tr><td>${i+1}</td><td>${fT(l.t)}</td><td>${fD(l.d)} ${uD()}</td><td>${l.hr}</td></tr>`).join('')}</tbody></table></div>`:''}</details>`}).join(''):'<p class="note">Aucune activité.</p>'}
+ if(aSub==='hist'){h+=S.hist.length?S.hist.map(x=>{const m=MODE[x.m],run=m.c==='run';return`<details class="card"><summary style="cursor:pointer;min-height:32px"><b>${esc(x.n)}</b> · ${dstr(new Date(x.ts))} · ${x.dist?fD(x.dist)+' '+uD():fT(x.t)}</summary><div class="kv" style="margin-top:8px"><span>Temps</span><b>${fT(x.t)}</b>${x.dist&&run?`<span>Allure moyenne</span><b>${fP(x.t/x.dist*1000)} ${uP()}</b>`:''}<span>FC moyenne / max</span><b>${x.ahr} / ${x.mhr} bpm</b><span>Charge d'entraînement</span><b>${x.tl}</b><span>Effet aérobie / anaérobie</span><b>${dec(x.ate,1)} / ${dec(x.ane,1)}</b><span>Objectif</span><b>${x.focus}</b><span>Récupération</span><b>${x.rec} h</b>${x.gain?`<span>Dénivelé +</span><b>${fE(x.gain)} ${uE()}</b>`:''}</div>${x.segs?`<div class="scroll"><table class="t" style="margin-top:8px"><thead><tr><th>Étape</th><th>Temps</th><th>Distance</th><th>Détail</th><th>FC</th></tr></thead><tbody>${x.segs.map(l=>`<tr><td>${esc(l.n)}</td><td>${fT(l.t)}</td><td>${l.d>5?dTxt(l.d,l.m?MODE[l.m]:m):'—'}</td><td>${esc(l.x||'—')}</td><td>${l.hr}</td></tr>`).join('')}</tbody></table></div>`:''}${x.laps.length?`<div class="scroll"><table class="t" style="margin-top:8px"><thead><tr><th>Tour</th><th>Temps</th><th>Distance</th><th>FC</th></tr></thead><tbody>${x.laps.map((l,i)=>`<tr><td>${i+1}</td><td>${fT(l.t)}</td><td>${fD(l.d)} ${uD()}</td><td>${l.hr}</td></tr>`).join('')}</tbody></table></div>`:''}</details>`}).join(''):'<p class="note">Aucune activité.</p>'}
  if(aSub==='rec'){h+=`<p class="note">Records de course issus de l'historique simulé. Une course plus rapide sur la distance les met à jour.</p><table class="t"><thead><tr><th>Distance</th><th>Temps</th><th>Allure</th></tr></thead><tbody>${S.pr.map(p=>{const km={'1 km':1,'5 km':5,'10 km':10,'Semi-marathon':21.0975,'Marathon':42.195}[p[0]];return`<tr><td>${p[0]}</td><td>${p[1]?fT(p[1]):'—'}</td><td>${p[1]?fP(p[1]/km)+' '+uP():'—'}</td></tr>`}).join('')}</tbody></table>
   <h2>Prédicteur de course</h2><table class="t"><tbody>${[['5 km',5],['10 km',10],['Semi-marathon',21.0975],['Marathon',42.195]].map(([n,k])=>`<tr><td>${n}</td><td>${fT(predict(k))}</td><td>${fP(predict(k)/k)} ${uP()}</td></tr>`).join('')}</tbody></table>`}
  $('#p-app').innerHTML=h}
@@ -1383,7 +1630,7 @@ function renderGuide(){const L=(u,t)=>`<a href="${u}" target="_blank" rel="noope
 <div class="scroll"><table class="t"><thead><tr><th>Bouton</th><th>Appui</th><th>Appui long</th></tr></thead><tbody>
 <tr><td><b>Molette digitale</b><br><span class="note">haut droite · ↑ ↓ / Entrée</span></td><td>Tourner : défiler. Appuyer : valider, ouvrir les activités, pause.</td><td>Déverrouiller ; terminer l'activité (sur « Terminer », 3 s)</td></tr>
 <tr><td><b>Retour / Tour</b><br><span class="note">bas droite · Échap</span></td><td>Retour. En activité : tour (ou raccourci choisi)</td><td>Boîte à outils, y compris en activité</td></tr>
-<tr><td><b>Action</b><br><span class="note">bas gauche · A</span></td><td>Centre de contrôle. En activité : changer de vue (Carte, Média, Boussole)</td><td>Contrôle vocal (bêta, non simulé)</td></tr>
+<tr><td><b>Action</b><br><span class="note">bas gauche · A</span></td><td>Centre de contrôle. En activité : changer de vue (Carte, Média, Boussole)</td><td>Contrôle vocal (bêta, anglais)</td></tr>
 <tr><td><b>Écran tactile</b></td><td>Balayer haut/bas : défiler. Gauche sur le cadran : centre de contrôle. Droite : retour</td><td>—</td></tr></tbody></table></div>
 <h2>Chemins utiles</h2>
 <div class="path">
@@ -1391,6 +1638,11 @@ function renderGuide(){const L=(u,t)=>`<a href="${u}" target="_blank" rel="noope
 <p><b>Modifier les alertes pendant la course</b> : maintenir Retour › Paramètres d'activité › Alertes d'activité.</p>
 <p><b>Pages de données</b> : onglet App COROS › Pages de données. Sur la vraie montre, uniquement depuis l'app.</p>
 <p><b>Tour manuel</b> : Retour pendant la course. <b>Pause</b> : appui molette. <b>Terminer</b> : pause › Terminer › maintenir la molette 3 s.</p>
+<p><b>Triathlon</b> : appui molette › Plus › Triathlon › Démarrer. Fin de chaque sport : appui molette › Transition, puis nouvel appui pour lancer le sport suivant (Retour pendant la transition : revenir au sport précédent). Après le dernier sport : appui molette › Terminer, maintenir 3 s. Ordre des sports : écran de départ › Personnalisé.</p>
+<p><b>Multisport</b> : même principe, de 2 à 5 activités au choix (écran de départ › Activité), avec Répéter en option.</p>
+<p><b>Annuler un tour ou une étape</b> : Retour pendant que l'écran du tour est affiché. <b>Changer d'étape</b> d'un entraînement : pause › Voir l'entraînement.</p>
+<p><b>Musculation, piscine</b> : Retour termine la série et lance le repos, Retour à nouveau pour repartir. <b>Éducatifs</b> en piscine : pause › Mode.</p>
+<p><b>Suivre un itinéraire pendant l'activité</b> : maintenir Retour › Navigation. <b>Code d'accès</b> et <b>Alerte de mouvement</b> : Système › Plus de réglages. <b>Mode avion</b> : Système.</p>
 <p><b>Analyses</b> (VO2 max, charge, condition de base, récupération, VFC, sommeil) : tourner la molette depuis le cadran, puis appuyer pour le détail.</p>
 <p><b>Historique</b> : widget Activité précédente. <b>Réglages</b> : maintenir Retour › Système › Plus de réglages. <b>Réinitialiser</b> : … › Réinitialisation › Tout réinitialiser.</p>
 </div>
@@ -1401,7 +1653,8 @@ ${[['Charge d\'entraînement','Training Load'],['Condition de base','Base Fitnes
 <div class="path">
 <p><b>Repris de la documentation COROS</b> : disposition à 3 boutons et leurs fonctions, verrouillage « maintenir pour déverrouiller », contenu de la boîte à outils et du centre de contrôle, menus Système et Plus de réglages, liste des modes d'activité, alertes à plage (dont la FC), raccourcis Retour/Action, pages horizontales Carte/Média/Boussole, 6 pages de données éditées dans l'app, seuils de tendance d'intensité et de récupération, réinitialisation par Système › Plus de réglages › Réinitialisation.</p>
 <p><b>Approximé</b> : graphisme exact des écrans et des cadrans, libellés français (l'interface FR officielle peut différer), ordre des entrées du menu de départ de Course (modifié en sept. 2026, non détaillé), ordre de la boîte à outils, formules de charge, de récupération et de prédiction, bornes de zones par défaut, carte sans fond cartographique.</p>
-<p><b>Non simulé</b> : autres langues que le français, contrôle vocal, appairage Bluetooth réel, cartes réelles, synchronisation avec un vrai téléphone.</p>
+<p><b>Dessin approché</b> (fonctionnement documenté, écran exact non publié) : transitions, repos en piscine et en musculation, ski, corde à sauter, fitness hybride, code d'accès.</p>
+<p><b>Non simulé</b> : autres langues que le français, reconnaissance vocale réelle (phrases à choisir), stratégie d'allure et suivi en direct (réglés dans l'app COROS), appairage Bluetooth réel, cartes réelles, synchronisation avec un vrai téléphone.</p>
 </div>
 <h2>Sources</h2>
 <p class="path">${L('https://support.coros.com/hc/articles/42961616826900','Set Up Your COROS PACE 4')} · ${L('https://support.coros.com/hc/en-us/articles/4406640057492','Button layout')} · ${L('https://support.coros.com/hc/en-us/articles/42972399094804-Activity-Tracking-and-Activity-Settings','Activity Tracking and Activity Settings')} · ${L('https://support.coros.com/hc/en-us/articles/4433951158164','Customize data pages')} · ${L('https://support.coros.com/hc/en-us/articles/42970041319060-Daily-Features','Daily Features')} · ${L('https://support.coros.com/hc/en-us/articles/10515632017044-EvoLab','EvoLab')} · ${L('https://support.coros.com/hc/en-us/articles/360061452651','Fitness Metrics')} · ${L('https://support.coros.com/hc/en-us/articles/43894707031060-COROS-PACE-4-Release-Notes','PACE 4 Release Notes')} · ${L('https://support.coros.com/hc/en-us/articles/360049638252','Resetting Your COROS Device')}</p>`}

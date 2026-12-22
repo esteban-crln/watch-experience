@@ -75,6 +75,9 @@ watch-experience/
 ├── tests/e2e/                    # tests de bout en bout Playwright
 ├── scripts/integrate_simulators.py
 ├── scripts/garmin_menus_fr265.py  # menus Garmin façon vraie montre
+├── scripts/garmin_fonctions_fr265.py, .js  # fonctions Garmin ajoutées (triathlon, sports, PacePro, widgets…)
+├── scripts/coros_menus_pace4.py   # menus COROS façon vraie montre
+├── scripts/coros_fonctions_pace4.py, .js  # fonctions COROS ajoutées (triathlon, multisport, piscine…)
 └── .github/workflows/deploy.yml
 ```
 
@@ -104,9 +107,14 @@ Pour mettre à jour un simulateur depuis une nouvelle version de son fichier HTM
 ```bash
 python3 scripts/integrate_simulators.py "<dossier des fichiers d'origine>" "."
 python3 scripts/garmin_menus_fr265.py public/simulators/garmin/index.html
+python3 scripts/garmin_fonctions_fr265.py public/simulators/garmin/index.html
+python3 scripts/coros_menus_pace4.py public/simulators/coros/index.html
+python3 scripts/coros_fonctions_pace4.py public/simulators/coros/index.html
 ```
 
 Le second script redessine les menus Garmin pour qu'ils ressemblent à ceux de la vraie Forerunner 265 (listes avec bande colorée et trait oblique, liste des activités avec date et batterie, aperçus, menu des commandes en anneau, écran avant activité). Les fichiers d'origine du dossier parent gardent l'ancien rendu.
+
+`garmin_fonctions_fr265.py` ajoute ensuite les fonctions décrites dans le [manuel français de la Forerunner 265](https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/FR-FR/) qui manquaient : triathlon et multisport (transitions, changement automatique, segments), sports supplémentaires, objectifs, PacePro, intervalles, écrans de données, widgets, commandes, horloges, historique et réglages. Il s'applique une seule fois, sur le fichier produit par `garmin_menus_fr265.py`. Ne sont pas simulés : Connect IQ, le paiement Garmin Pay, Messenger, les accessoires Varia et VIRB, LiveTrack et le suivi de la santé féminine.
 
 ### Ajouter une montre
 
@@ -122,7 +130,7 @@ La suite Playwright vérifie le site construit dans un vrai navigateur (Chrome) 
 npm run test:e2e
 ```
 
-Elle couvre notamment : les cinq boutons Garmin (appuis courts et longs), la molette et les deux boutons COROS, chaque entrée du menu Garmin et de la boîte à outils COROS, les alertes cardiaques 145–155 bpm (chemin réel et déclenchement en course), les pages de données (y compris leur modification dans l'app COROS), le départ, le tour, la pause, la reprise, la fin et le résumé d'une course, l'indépendance des deux montres dans le comparateur (états, clavier, alertes, stockage), l'accès direct et l'actualisation de chaque URL, les images, et la version mobile (menu repliable, sélecteur de montre, état conservé en changeant de montre).
+Elle couvre notamment : les cinq boutons Garmin (appuis courts et longs), un triathlon Garmin complet (transitions, annulation, résumé par segment), les menus Garmin ajoutés, la molette et les deux boutons COROS, chaque entrée du menu Garmin et de la boîte à outils COROS, les alertes cardiaques 145–155 bpm (chemin réel et déclenchement en course), les pages de données (y compris leur modification dans l'app COROS), le départ, le tour, la pause, la reprise, la fin et le résumé d'une course, l'indépendance des deux montres dans le comparateur (états, clavier, alertes, stockage), l'accès direct et l'actualisation de chaque URL, les images, et la version mobile (menu repliable, sélecteur de montre, état conservé en changeant de montre).
 
 Variables utiles : `E2E_BASE_URL` pour tester une copie déjà servie (par exemple sous un sous-chemin comme GitHub Pages), `E2E_CHROME_PATH` pour choisir l'exécutable Chrome.
 

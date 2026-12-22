@@ -15,7 +15,8 @@ export const garmin: SimulatorDefinition = {
   highlights: [
     'Cadran, résumés de widgets et menus de réglages',
     'Alertes de fréquence cardiaque, zones et profil',
-    'Course simulée avec pages de données, tours et résumé',
+    'Course et triathlon simulés, avec transitions, tours et résumé par segment',
+    'Plus de 60 activités, objectifs, PacePro, intervalles et historique',
     'Statut d’entraînement, VO2 max, Body Battery, VFC, sommeil',
   ],
   controls: [
